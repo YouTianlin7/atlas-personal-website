@@ -1,0 +1,583 @@
+{
+  "subjects": [
+    {
+      "id": "mathematics",
+      "fileNumber": "K–01",
+      "title": {
+        "zh": "数学",
+        "en": "Mathematics"
+      },
+      "rootCollectionId": "AT-005",
+      "order": 0,
+      "enabled": true,
+      "publication": "demo"
+    },
+    {
+      "id": "probability-statistics",
+      "fileNumber": "K–02",
+      "title": {
+        "zh": "概率与统计",
+        "en": "Probability & Statistics"
+      },
+      "rootCollectionId": "AT-036",
+      "order": 1,
+      "enabled": true,
+      "publication": "demo"
+    },
+    {
+      "id": "economics",
+      "fileNumber": "K–03",
+      "title": {
+        "zh": "经济学",
+        "en": "Economics"
+      },
+      "rootCollectionId": "AT-040",
+      "order": 2,
+      "enabled": true,
+      "publication": "demo"
+    },
+    {
+      "id": "finance",
+      "fileNumber": "K–04",
+      "title": {
+        "zh": "金融学",
+        "en": "Finance"
+      },
+      "rootCollectionId": "AT-041",
+      "order": 3,
+      "enabled": true,
+      "publication": "demo"
+    },
+    {
+      "id": "quantitative-finance",
+      "fileNumber": "K–05",
+      "title": {
+        "zh": "量化金融",
+        "en": "Quantitative Finance"
+      },
+      "rootCollectionId": "AT-042",
+      "order": 4,
+      "enabled": true,
+      "publication": "demo"
+    },
+    {
+      "id": "sociology",
+      "fileNumber": "K–06",
+      "title": {
+        "zh": "社会学",
+        "en": "Sociology"
+      },
+      "rootCollectionId": "AT-045",
+      "order": 5,
+      "enabled": true,
+      "publication": "demo"
+    },
+    {
+      "id": "computer-science",
+      "fileNumber": "K–07",
+      "title": {
+        "zh": "计算机科学",
+        "en": "Computer Science"
+      },
+      "rootCollectionId": "AT-006",
+      "order": 6,
+      "enabled": true,
+      "publication": "demo"
+    },
+    {
+      "id": "business-management",
+      "fileNumber": "K–08",
+      "title": {
+        "zh": "商业与管理",
+        "en": "Business & Management"
+      },
+      "rootCollectionId": null,
+      "order": 7,
+      "enabled": false,
+      "publication": "draft"
+    }
+  ],
+  "notes": [
+    {
+      "id": "AT-007",
+      "slug": "marginalia",
+      "title": {
+        "zh": "页边笔记",
+        "en": "Marginalia"
+      },
+      "summary": {
+        "zh": "在原文旁留下一次停顿，记下读到这里时的想法。",
+        "en": "Pause beside a passage and keep the thought it prompted."
+      },
+      "findings": {
+        "zh": [
+          "摘录一句话，标上出处。把自己的解释写在下一行，两者之间留一点空白。"
+        ],
+        "en": [
+          "Copy one sentence with its source. Leave a line of space before adding your interpretation."
+        ]
+      },
+      "content": {
+        "zh": "zh/marginalia.md",
+        "en": "en/marginalia.md"
+      },
+      "homeEntryId": "entry-at-007",
+      "kind": "concept",
+      "tags": [
+        "demonstration",
+        "marginalia"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-008",
+      "slug": "connections",
+      "title": {
+        "zh": "概念之间",
+        "en": "Connections"
+      },
+      "summary": {
+        "zh": "从不同学科借来的词，有时指向相似的结构。",
+        "en": "Ideas from different disciplines sometimes share a structure."
+      },
+      "findings": {
+        "zh": [
+          "几何里的投影和最小二乘都谈到距离。画出一个点和一条直线，看最近点落在哪里。"
+        ],
+        "en": [
+          "Projection and least squares both involve distance. Draw a point and a line, then locate the nearest point on the line."
+        ]
+      },
+      "content": {
+        "zh": "zh/connections.md",
+        "en": "en/connections.md"
+      },
+      "homeEntryId": "entry-at-008",
+      "kind": "concept",
+      "tags": [
+        "demonstration",
+        "connections"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-023",
+      "slug": "orthogonality",
+      "title": {
+        "zh": "正交",
+        "en": "Orthogonality"
+      },
+      "summary": {
+        "zh": "一个方向在另一个方向上留下多少分量？内积为零给出一种精确的回答。",
+        "en": "Two diagonals of a square give a concrete test for orthogonality."
+      },
+      "findings": {
+        "zh": [
+          "向量同时转动，内积不变。"
+        ],
+        "en": [
+          "Rotating both vectors through the same angle preserves their inner product."
+        ]
+      },
+      "content": {
+        "zh": "zh/orthogonality.md",
+        "en": "en/orthogonality.md"
+      },
+      "homeEntryId": "entry-at-023",
+      "kind": "concept",
+      "tags": [
+        "demonstration",
+        "orthogonality"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-024",
+      "slug": "least-squares",
+      "title": {
+        "zh": "最小二乘",
+        "en": "Least Squares"
+      },
+      "summary": {
+        "zh": "用一个数代表三次测量，找出让误差平方和最小的位置。",
+        "en": "Fit one constant to three measurements and inspect what the errors have in common."
+      },
+      "findings": {
+        "zh": [
+          "最优常数处，带符号的残差之和等于零。"
+        ],
+        "en": [
+          "At the best constant fit, the signed residuals sum to zero."
+        ]
+      },
+      "content": {
+        "zh": "zh/least-squares.md",
+        "en": "en/least-squares.md"
+      },
+      "homeEntryId": "entry-at-024",
+      "kind": "method",
+      "tags": [
+        "regression",
+        "least-squares",
+        "statistics",
+        "最小二乘"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-025",
+      "slug": "orthogonal-projection",
+      "title": {
+        "zh": "正交投影",
+        "en": "Orthogonal Projection"
+      },
+      "summary": {
+        "zh": "在斜线上找出离一点最近的位置，留下的那一段正好垂直于直线。",
+        "en": "Drop a perpendicular to a diagonal and read the nearest point from its coordinates."
+      },
+      "findings": {
+        "zh": [
+          "把同一个点投影两次，第二次的位置与第一次相同。"
+        ],
+        "en": [
+          "Projecting a second time leaves the projected point fixed."
+        ]
+      },
+      "content": {
+        "zh": "zh/projections.md",
+        "en": "en/projections.md"
+      },
+      "homeEntryId": "entry-at-025",
+      "kind": "concept",
+      "tags": [
+        "linear-algebra",
+        "projection",
+        "least-squares",
+        "正交投影"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-027",
+      "slug": "running-mean",
+      "title": {
+        "zh": "逐项求均值",
+        "en": "Running Mean"
+      },
+      "summary": {
+        "zh": "每次读入一个数，只需保存已读数量和当前均值。",
+        "en": "Read a sequence one value at a time, keeping only a count and a mean."
+      },
+      "findings": {
+        "zh": [
+          "新值与旧均值的差，决定这一次修正的方向。"
+        ],
+        "en": [
+          "The difference between the next value and the previous mean gives the direction of the correction."
+        ]
+      },
+      "content": {
+        "zh": "zh/running-mean.md",
+        "en": "en/running-mean.md"
+      },
+      "homeEntryId": "entry-at-027",
+      "kind": "method",
+      "tags": [
+        "demonstration",
+        "running-mean"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-028",
+      "slug": "binary-search",
+      "title": {
+        "zh": "二分查找",
+        "en": "Binary Search"
+      },
+      "summary": {
+        "zh": "在包含重复值的有序序列中，找到可以插入目标值的最左位置。",
+        "en": "Find the first position where a target can be inserted into a sorted sequence with repeats."
+      },
+      "findings": {
+        "zh": [
+          "搜索区间右端可以等于序列长度。"
+        ],
+        "en": [
+          "The right boundary can sit one position past the last element."
+        ]
+      },
+      "content": {
+        "zh": "zh/binary-search.md",
+        "en": "en/binary-search.md"
+      },
+      "homeEntryId": "entry-at-028",
+      "kind": "method",
+      "tags": [
+        "demonstration",
+        "binary-search"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-030",
+      "slug": "inner-products",
+      "title": {
+        "zh": "内积",
+        "en": "Inner Products"
+      },
+      "summary": {
+        "zh": "用二维向量解释定义、计算和适用条件的演示笔记。",
+        "en": "A demonstration note using two-dimensional vectors to explain definitions, calculations and conditions."
+      },
+      "findings": {
+        "zh": [
+          "正文是可编辑的演示内容；个人记录留待本人补充。"
+        ],
+        "en": [
+          "This is editable demonstration content. Personal reflections remain for the owner to supply."
+        ]
+      },
+      "content": {
+        "zh": "zh/inner-products.md",
+        "en": "en/inner-products.md"
+      },
+      "homeEntryId": "entry-at-030",
+      "kind": "concept",
+      "tags": [
+        "linear-algebra",
+        "inner-product",
+        "geometry"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    },
+    {
+      "id": "AT-031",
+      "slug": "orthogonal-sets",
+      "title": {
+        "zh": "正交集",
+        "en": "Orthogonal Sets"
+      },
+      "summary": {
+        "zh": "用二维向量解释定义、计算和适用条件的演示笔记。",
+        "en": "A demonstration note using two-dimensional vectors to explain definitions, calculations and conditions."
+      },
+      "findings": {
+        "zh": [
+          "正文是可编辑的演示内容；个人记录留待本人补充。"
+        ],
+        "en": [
+          "This is editable demonstration content. Personal reflections remain for the owner to supply."
+        ]
+      },
+      "content": {
+        "zh": "zh/orthogonal-sets.md",
+        "en": "en/orthogonal-sets.md"
+      },
+      "homeEntryId": "entry-at-031",
+      "kind": "concept",
+      "tags": [
+        "linear-algebra",
+        "orthogonality",
+        "basis"
+      ],
+      "publication": "demo",
+      "visibility": "public",
+      "revision": "1"
+    }
+  ],
+  "courses": [
+    {
+      "id": "linear-algebra-demo",
+      "title": {
+        "zh": "线性代数 · 演示课程",
+        "en": "Linear Algebra · Demo Course"
+      },
+      "rootCollectionId": "AT-047",
+      "subjectId": "mathematics",
+      "publication": "demo"
+    }
+  ],
+  "relations": [
+    {
+      "id": "prerequisite-AT-030-AT-031",
+      "fromNoteId": "AT-030",
+      "type": "prerequisite-of",
+      "to": {
+        "type": "note",
+        "id": "AT-031"
+      }
+    },
+    {
+      "id": "prerequisite-AT-030-AT-023",
+      "fromNoteId": "AT-030",
+      "type": "prerequisite-of",
+      "to": {
+        "type": "note",
+        "id": "AT-023"
+      }
+    },
+    {
+      "id": "prerequisite-AT-031-AT-025",
+      "fromNoteId": "AT-031",
+      "type": "prerequisite-of",
+      "to": {
+        "type": "note",
+        "id": "AT-025"
+      }
+    },
+    {
+      "id": "prerequisite-AT-023-AT-025",
+      "fromNoteId": "AT-023",
+      "type": "prerequisite-of",
+      "to": {
+        "type": "note",
+        "id": "AT-025"
+      }
+    },
+    {
+      "id": "prerequisite-AT-025-AT-024",
+      "fromNoteId": "AT-025",
+      "type": "prerequisite-of",
+      "to": {
+        "type": "note",
+        "id": "AT-024"
+      }
+    },
+    {
+      "id": "application-AT-024-AT-011",
+      "fromNoteId": "AT-024",
+      "type": "applied-in",
+      "to": {
+        "type": "project",
+        "id": "AT-011"
+      }
+    },
+    {
+      "id": "application-AT-025-AT-009",
+      "fromNoteId": "AT-025",
+      "type": "applied-in",
+      "to": {
+        "type": "project",
+        "id": "AT-009"
+      }
+    },
+    {
+      "id": "related-AT-024-AT-027",
+      "fromNoteId": "AT-024",
+      "type": "related",
+      "to": {
+        "type": "note",
+        "id": "AT-027"
+      }
+    },
+    {
+      "id": "related-AT-027-AT-028",
+      "fromNoteId": "AT-027",
+      "type": "related",
+      "to": {
+        "type": "note",
+        "id": "AT-028"
+      }
+    },
+    {
+      "id": "related-AT-007-AT-008",
+      "fromNoteId": "AT-007",
+      "type": "related",
+      "to": {
+        "type": "note",
+        "id": "AT-008"
+      }
+    },
+    {
+      "id": "related-AT-008-AT-025",
+      "fromNoteId": "AT-008",
+      "type": "related",
+      "to": {
+        "type": "note",
+        "id": "AT-025"
+      }
+    },
+    {
+      "id": "legacy-AT-007-AT-023",
+      "fromNoteId": "AT-007",
+      "type": "related",
+      "to": {
+        "type": "note",
+        "id": "AT-023"
+      }
+    },
+    {
+      "id": "legacy-AT-008-AT-024",
+      "fromNoteId": "AT-008",
+      "type": "related",
+      "to": {
+        "type": "note",
+        "id": "AT-024"
+      }
+    },
+    {
+      "id": "legacy-AT-008-AT-011",
+      "fromNoteId": "AT-008",
+      "type": "applied-in",
+      "to": {
+        "type": "project",
+        "id": "AT-011"
+      }
+    },
+    {
+      "id": "legacy-AT-023-AT-024",
+      "fromNoteId": "AT-023",
+      "type": "related",
+      "to": {
+        "type": "note",
+        "id": "AT-024"
+      }
+    },
+    {
+      "id": "legacy-AT-027-AT-011",
+      "fromNoteId": "AT-027",
+      "type": "applied-in",
+      "to": {
+        "type": "project",
+        "id": "AT-011"
+      }
+    },
+    {
+      "id": "legacy-AT-028-AT-010",
+      "fromNoteId": "AT-028",
+      "type": "applied-in",
+      "to": {
+        "type": "project",
+        "id": "AT-010"
+      }
+    }
+  ],
+  "aliases": {
+    "knowledge/computation": "AT-006",
+    "knowledge/computation/algorithms": "AT-026",
+    "knowledge/computation/algorithms/running-mean": "AT-027",
+    "knowledge/computation/algorithms/binary-search": "AT-028",
+    "knowledge/mathematics/linear-algebra/orthogonality": "AT-023",
+    "knowledge/mathematics/linear-algebra/least-squares": "AT-024",
+    "knowledge/mathematics/geometry/projections": "AT-025",
+    "knowledge/marginalia": "AT-007",
+    "knowledge/connections": "AT-008"
+  }
+}

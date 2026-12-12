@@ -1,0 +1,6 @@
+#stage[data-folder] :is(#archive-ui, .system-footer) { opacity: var(--folder-hall-ui, 0); transition: none; pointer-events: none; }
+#stage[data-folder] :is(#archive-path, #knowledge-index, #knowledge-transition) { visibility: hidden; }
+#stage[data-folder] #hover-label { display: none; }
+.archive-folder-paper-content a { color: inherit; text-decoration-color: #9f8154; text-underline-offset: .22em; }
+.archive-folder-paper-actions { display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; margin-block-start: 1.6rem; font-size: .85em; }
+.archive-folder-paper-actions button { padding: 0; color: inherit; background: none; border: 0; text-decoration: underline; text-decoration-color: #9f8154; text-underline-offset: .22em; }

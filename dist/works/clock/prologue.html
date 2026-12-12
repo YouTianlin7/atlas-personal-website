@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141e30">
+  <meta name="description" content="An animated prologue to a personal archive.">
+  <title>The Migratory Clock</title>
+  <link rel="stylesheet" href="../../assets/clock.css">
+  <style>
+    .prologue-return { position: fixed; z-index: 3; top: 1.2rem; left: 1.25rem; color: #f1dfbd; background: #141e30; padding: .5rem .7rem; font: 14px/1.4 system-ui, sans-serif; text-decoration: none; }
+    .prologue-return:hover, .prologue-return:focus-visible { text-decoration: underline; }
+  </style>
+  <script src="../../assets/clock.js" defer></script>
+</head>
+<body>
+  <a class="prologue-return" href="./">Back to the work</a>
+  <main class="stage" id="stage" tabindex="0" role="button" aria-label="Click anywhere to begin">
+    <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#08111d" stop-opacity=".45"/>
+          <stop offset=".46" stop-color="#101a2c" stop-opacity=".06"/>
+          <stop offset="1" stop-color="#0a1422" stop-opacity=".42"/>
+        </linearGradient>
+        <linearGradient id="dawn-wash" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#df9e75" stop-opacity=".34"/>
+          <stop offset=".52" stop-color="#edbb86" stop-opacity=".17"/>
+          <stop offset="1" stop-color="#efd5a7" stop-opacity=".025"/>
+        </linearGradient>
+        <radialGradient id="solar-glow">
+          <stop stop-color="#f6ddb1" stop-opacity=".52"/>
+          <stop offset=".35" stop-color="#f2bf86" stop-opacity=".27"/>
+          <stop offset="1" stop-color="#e4a278" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="solar-disc" cx=".36" cy=".3">
+          <stop stop-color="#fff0c7"/>
+          <stop offset=".56" stop-color="#edc889"/>
+          <stop offset="1" stop-color="#c98468"/>
+        </radialGradient>
+        <linearGradient id="bird-ivory" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#f5e4c5"/>
+          <stop offset=".52" stop-color="#c9ad7d"/>
+          <stop offset="1" stop-color="#867151"/>
+        </linearGradient>
+        <linearGradient id="gear-metal" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#e1c68d"/>
+          <stop offset=".42" stop-color="#8d704d"/>
+          <stop offset=".7" stop-color="#d4b57a"/>
+          <stop offset="1" stop-color="#4a3d34"/>
+        </linearGradient>
+        <linearGradient id="pendulum-metal" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#5e4937"/>
+          <stop offset=".35" stop-color="#e0c58e"/>
+          <stop offset=".55" stop-color="#f0d8a6"/>
+          <stop offset="1" stop-color="#745a3d"/>
+        </linearGradient>
+        <filter id="soft-glow" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="32"/>
+        </filter>
+        <filter id="fine-glow" x="-70%" y="-70%" width="240%" height="240%">
+          <feGaussianBlur stdDeviation="9"/>
+        </filter>
+        <pattern id="grain" width="93" height="93" patternUnits="userSpaceOnUse">
+          <circle cx="8" cy="18" r="1" fill="#e8d2a7" fill-opacity=".16"/>
+          <circle cx="44" cy="77" r=".7" fill="#e8d2a7" fill-opacity=".17"/>
+          <circle cx="79" cy="29" r=".8" fill="#0c1522" fill-opacity=".2"/>
+          <path d="M28 8h3m35 42h2M8 65h2m69 16h3" stroke="#e8d2a7" stroke-opacity=".1"/>
+        </pattern>
+        <clipPath id="clock-window"><circle cx="1010" cy="382" r="183"/></clipPath>
+      </defs>
+
+      <image id="room-art" href="../../assets/observatory-room.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice"/>
+      <rect width="1600" height="900" fill="url(#shade)"/>
+      <rect id="dawn-wash" width="1600" height="900" fill="url(#dawn-wash)" opacity=".04"/>
+
+      <g id="moving-clouds">
+        <g id="cloud-left" fill="#d3c0b5" fill-opacity=".16" stroke="#f1d8b8" stroke-opacity=".18" stroke-width="1.3">
+          <path d="M360 306c12-24 40-31 62-18 13-31 54-39 77-9 29-9 56 10 56 37 0 22-19 36-47 36H386c-32 0-45-23-26-46z"/>
+          <path d="M380 344c23-10 45-8 65 1 24-10 47-8 69 1" fill="none"/>
+          <path d="M399 356c27-7 52-4 74 4" fill="none" stroke-opacity=".18"/>
+        </g>
+        <g id="cloud-high" fill="#d7c3b8" fill-opacity=".13" stroke="#f0ddc4" stroke-opacity=".16" stroke-width="1.2">
+          <path d="M678 226c11-22 39-28 59-15 12-29 50-37 71-9 26-9 51 10 51 34 0 20-18 33-43 33H702c-30 0-43-21-24-43z"/>
+          <path d="M699 261c22-8 42-6 59 2 23-9 42-7 63 1" fill="none"/>
+        </g>
+        <g id="cloud-right" fill="#c8b8b5" fill-opacity=".12" stroke="#eed8b7" stroke-opacity=".15" stroke-width="1.1">
+          <path d="M1270 327c10-19 34-23 50-12 11-25 43-30 62-7 23-7 45 8 45 29 0 17-16 28-38 28h-96c-26 0-37-18-23-38z"/>
+          <path d="M1285 357c20-6 36-4 53 2 18-7 36-5 54 1" fill="none"/>
+        </g>
+      </g>
+
+      <g id="sun-orbit" transform="translate(0 0)">
+        <circle id="sun-glow" cx="567" cy="513" r="150" fill="url(#solar-glow)" filter="url(#soft-glow)" opacity=".78"/>
+        <g id="sun-rays" transform="rotate(0 567 513)" stroke="#f5d4a0" stroke-width="2" stroke-linecap="round" opacity=".76">
+          <path d="M567 424v-31M567 602v31M478 513h-32M656 513h32M504 450l-23-23M630 576l23 23M630 450l24-24M504 576l-24 24"/>
+          <path d="M535 429l-8-25M599 429l8-25M535 597l-8 25M599 597l8 25M483 481l-25-8M651 545l25 8M483 545l-25 8M651 481l25-8" opacity=".58"/>
+          <path d="M552 420l-3-18M582 420l3-18M552 606l-3 18M582 606l3 18" opacity=".35"/>
+        </g>
+        <circle id="sun-disc" cx="567" cy="513" r="55" fill="url(#solar-disc)" stroke="#f3d9aa" stroke-width="2"/>
+        <circle cx="567" cy="513" r="46" fill="none" stroke="#fff1d3" stroke-opacity=".42"/>
+        <path d="M536 522c17-13 43-15 63-3M529 535c22-11 51-11 76 0" fill="none" stroke="#9f7159" stroke-opacity=".4" stroke-width="1.3"/>
+        <circle cx="550" cy="493" r="3" fill="#fff4d8" opacity=".75"/>
+      </g>
+
+      <g id="curtain-left">
+        <image href="../../assets/velvet-curtain.png" x="-16" y="-8" width="406" height="912" preserveAspectRatio="xMidYMid slice"/>
+      </g>
+      <g id="curtain-right" transform="translate(1600 0) scale(-1 1)">
+        <image href="../../assets/velvet-curtain.png" x="-16" y="-8" width="406" height="912" preserveAspectRatio="xMidYMid slice"/>
+      </g>
+
+      <g id="clock-layer">
+        <image id="clock-art" href="../../assets/astral-clock.png" x="630" y="12" width="760" height="760" preserveAspectRatio="xMidYMid meet"/>
+        <g id="dial-hands">
+          <g id="hand-hour">
+            <path d="M1002 397l-9-12 4-107 13-35 8 35-7 107-7 12z" fill="#4f3b32" stroke="#c3a06b" stroke-width="2.2"/>
+            <path d="M1008 382l2-99" stroke="#ead3a2" stroke-width="2"/>
+          </g>
+          <g id="hand-minute">
+            <path d="M1006 394l-6-9 7-151 7-24 6 24-7 151-5 9z" fill="#293448" stroke="#9a7952" stroke-width="1.8"/>
+            <path d="M1009 381l5-143" stroke="#f3e1bc" stroke-width="1.8"/>
+          </g>
+          <g id="hand-second">
+            <path d="M1010 382L995 221" stroke="#8f4c44" stroke-width="2.3"/>
+            <path d="M1010 382l16 33" stroke="#8f4c44" stroke-width="2"/>
+            <circle cx="995" cy="221" r="4" fill="#a45a4a"/>
+          </g>
+          <circle cx="1010" cy="382" r="14" fill="url(#gear-metal)" stroke="#ead6a8" stroke-width="2.5"/>
+          <circle cx="1010" cy="382" r="5" fill="#fff0cf"/>
+        </g>
+        <g id="gear-left" fill="url(#gear-metal)" stroke="#d0b17a">
+          <circle cx="811" cy="689" r="49" stroke-width="11" stroke-dasharray="7 6"/>
+          <circle cx="811" cy="689" r="34" fill="#152033" stroke-width="2.5"/>
+          <circle cx="811" cy="689" r="8" fill="#c9a873" stroke-width="2"/>
+          <path d="M811 660v20m0 18v20m-29-29h20m18 0h20m-50-21 15 15m27 27 15 15m0-57-15 15m-27 27-15 15" fill="none" stroke-width="4"/>
+          <circle cx="811" cy="689" r="24" fill="none" stroke="#ead7ad" stroke-opacity=".55" stroke-width="1"/>
+        </g>
+        <g id="gear-right" fill="url(#gear-metal)" stroke="#d0b17a">
+          <circle cx="1206" cy="685" r="37" stroke-width="10" stroke-dasharray="6 5"/>
+          <circle cx="1206" cy="685" r="24" fill="#152033" stroke-width="2"/>
+          <circle cx="1206" cy="685" r="6" fill="#c9a873" stroke-width="2"/>
+          <path d="M1206 665v14m0 13v14m-20-21h14m12 0h14m-40-17 11 11m23 23 11 11m0-45-11 11m-23 23-11 11" fill="none" stroke-width="3"/>
+        </g>
+        <g id="gear-bottom" fill="url(#gear-metal)" stroke="#c5a36d">
+          <circle cx="1010" cy="707" r="28" stroke-width="8" stroke-dasharray="5 5"/>
+          <circle cx="1010" cy="707" r="15" fill="#172337" stroke-width="2"/>
+          <circle cx="1010" cy="707" r="4" fill="#e6ca91"/>
+        </g>
+        <g id="pendulum">
+          <path d="M1010 625l-8 158h16z" fill="url(#pendulum-metal)" stroke="#e0c28b" stroke-width="2"/>
+          <path d="M1010 648v122" stroke="#fff0cf" stroke-opacity=".62" stroke-width="2"/>
+          <circle cx="1010" cy="793" r="36" fill="url(#gear-metal)" stroke="#ead2a0" stroke-width="3"/>
+          <circle cx="1010" cy="793" r="27" fill="#1a2839" stroke="#aa895d" stroke-width="2"/>
+          <path d="M1010 769l6 17 17 7-17 6-6 18-6-18-17-6 17-7z" fill="#d7bd88"/>
+          <circle cx="1010" cy="793" r="4" fill="#fff0ce"/>
+        </g>
+      </g>
+
+      <g id="perched-birds">
+        <g id="perch-one" transform="translate(858 111)">
+          <path d="M0 27c13-15 29-20 44-10 7 6 12 12 24 14-10 10-22 10-33 4-11 7-24 4-35-8z" fill="#253144" stroke="#d2b27b" stroke-width="1.4"/>
+          <g class="perch-wing"><path d="M23 24C27 7 41 1 52 11c-6 12-16 18-29 18z" fill="#526176" stroke="#d2b27b" stroke-width="1"/></g>
+          <path d="M11 26l24-9m-17 14 25-9m4 9 16 1" stroke="#ddc28f" stroke-opacity=".74" stroke-width="1"/>
+          <circle cx="54" cy="22" r="1.8" fill="#f0d9a6"/>
+        </g>
+        <g id="perch-two" transform="translate(1098 86) scale(.8)">
+          <path d="M0 27c13-15 29-20 44-10 7 6 12 12 24 14-10 10-22 10-33 4-11 7-24 4-35-8z" fill="#253144" stroke="#d2b27b" stroke-width="1.4"/>
+          <g class="perch-wing"><path d="M23 24C27 7 41 1 52 11c-6 12-16 18-29 18z" fill="#526176" stroke="#d2b27b" stroke-width="1"/></g>
+          <path d="M11 26l24-9m-17 14 25-9m4 9 16 1" stroke="#ddc28f" stroke-opacity=".74" stroke-width="1"/>
+          <circle cx="54" cy="22" r="1.8" fill="#f0d9a6"/>
+        </g>
+        <g id="perch-three" transform="translate(1246 126) scale(.67)">
+          <path d="M0 27c13-15 29-20 44-10 7 6 12 12 24 14-10 10-22 10-33 4-11 7-24 4-35-8z" fill="#253144" stroke="#d2b27b" stroke-width="1.4"/>
+          <g class="perch-wing"><path d="M23 24C27 7 41 1 52 11c-6 12-16 18-29 18z" fill="#526176" stroke="#d2b27b" stroke-width="1"/></g>
+          <path d="M11 26l24-9m-17 14 25-9m4 9 16 1" stroke="#ddc28f" stroke-opacity=".74" stroke-width="1"/>
+          <circle cx="54" cy="22" r="1.8" fill="#f0d9a6"/>
+        </g>
+      </g>
+
+      <g id="flight-flock" opacity="0" fill="url(#bird-ivory)" stroke="#826c4f" stroke-width=".7">
+        <g class="flight-bird" id="fly-one">
+          <path d="M2 37c17-8 31-21 47-39 5 18 17 29 31 33 10-7 19-18 27-31 0 28-13 47-35 55-19 7-38 3-55-7C11 44 6 40 2 37z"/>
+          <path class="wing" d="M48 39C42 20 37 8 35-2c18 8 31 22 35 40-8-5-15-5-22 1z"/>
+          <path d="M13 36c14-5 26-15 36-29m-26 38c17-5 29-14 40-27m9 22c13-7 22-16 30-28" fill="none" stroke="#6d5a46" stroke-width="1"/>
+        </g>
+        <g class="flight-bird" id="fly-two">
+          <path d="M2 37c17-8 31-21 47-39 5 18 17 29 31 33 10-7 19-18 27-31 0 28-13 47-35 55-19 7-38 3-55-7C11 44 6 40 2 37z"/>
+          <path class="wing" d="M48 39C42 20 37 8 35-2c18 8 31 22 35 40-8-5-15-5-22 1z"/>
+          <path d="M13 36c14-5 26-15 36-29m-26 38c17-5 29-14 40-27m9 22c13-7 22-16 30-28" fill="none" stroke="#6d5a46" stroke-width="1"/>
+        </g>
+        <g class="flight-bird" id="fly-three">
+          <path d="M2 37c17-8 31-21 47-39 5 18 17 29 31 33 10-7 19-18 27-31 0 28-13 47-35 55-19 7-38 3-55-7C11 44 6 40 2 37z"/>
+          <path class="wing" d="M48 39C42 20 37 8 35-2c18 8 31 22 35 40-8-5-15-5-22 1z"/>
+          <path d="M13 36c14-5 26-15 36-29m-26 38c17-5 29-14 40-27m9 22c13-7 22-16 30-28" fill="none" stroke="#6d5a46" stroke-width="1"/>
+        </g>
+        <g class="flight-bird" id="fly-four">
+          <path d="M2 37c17-8 31-21 47-39 5 18 17 29 31 33 10-7 19-18 27-31 0 28-13 47-35 55-19 7-38 3-55-7C11 44 6 40 2 37z"/>
+          <path class="wing" d="M48 39C42 20 37 8 35-2c18 8 31 22 35 40-8-5-15-5-22 1z"/>
+          <path d="M13 36c14-5 26-15 36-29m-26 38c17-5 29-14 40-27m9 22c13-7 22-16 30-28" fill="none" stroke="#6d5a46" stroke-width="1"/>
+        </g>
+        <g class="flight-bird" id="fly-five">
+          <path d="M2 37c17-8 31-21 47-39 5 18 17 29 31 33 10-7 19-18 27-31 0 28-13 47-35 55-19 7-38 3-55-7C11 44 6 40 2 37z"/>
+          <path class="wing" d="M48 39C42 20 37 8 35-2c18 8 31 22 35 40-8-5-15-5-22 1z"/>
+          <path d="M13 36c14-5 26-15 36-29m-26 38c17-5 29-14 40-27m9 22c13-7 22-16 30-28" fill="none" stroke="#6d5a46" stroke-width="1"/>
+        </g>
+      </g>
+
+      <g id="floating-paper">
+        <g id="paper-one" transform="translate(713 284) rotate(-12)">
+          <path d="M0 0h56v74H0z" fill="#e6d8bd" stroke="#9b8060" stroke-width="1.5"/>
+          <path d="M9 17h37m-37 8h32m-32 8h36m-36 8h25" stroke="#81715b" stroke-opacity=".52" stroke-width="1"/>
+          <path d="M39 0v15h17" fill="#c7b08b" stroke="#9b8060"/>
+          <circle cx="16" cy="59" r="5" fill="none" stroke="#a55b4e"/>
+          <path d="M11 57l10 4m-7-7 4 11" stroke="#a55b4e" stroke-width=".8"/>
+        </g>
+        <g id="paper-two" transform="translate(575 404) rotate(7)">
+          <path d="M0 0h44v59H0z" fill="#d7c8ae" stroke="#987e5d" stroke-width="1.4"/>
+          <path d="M8 14h27m-27 8h24m-24 8h28m-28 8h19" stroke="#736653" stroke-opacity=".52" stroke-width="1"/>
+        </g>
+        <g id="loose-feather" transform="translate(490 474) rotate(18)">
+          <path d="M0 0c22 16 36 39 39 71-19-3-32-17-35-36C1 22 1 10 0 0z" fill="#e6d5b9" fill-opacity=".7" stroke="#d0b58a" stroke-width="1.2"/>
+          <path d="M2 3l34 63M9 19l15 5m-11 7 18 6M14 45l17 5" fill="none" stroke="#8e795d" stroke-width="1"/>
+        </g>
+      </g>
+
+      <g id="atlas-map" transform="translate(0 704) scale(.94)" opacity="0">
+        <path d="M132 0c72-19 162-16 237 2v150c-77-18-164-16-237 5z" fill="#d7c6a5" stroke="#eee0bd" stroke-width="3"/>
+        <path d="M148 20c60-13 134-10 205 1v112c-68-14-142-13-205 2z" fill="#26364a" stroke="#9c805c" stroke-width="2"/>
+        <path d="M163 105c39-59 81-50 109-17 28 34 56 22 69-29" fill="none" stroke="#e4c58c" stroke-width="2.2" stroke-dasharray="4 5"/>
+        <path d="M180 59l23-13 19 10-7 20-28 2zM250 95l19-15 21 12-6 21-23 3zM326 63l18-11 17 13-7 18-21-2z" fill="none" stroke="#d2bb8e" stroke-width="1.4"/>
+        <circle cx="204" cy="57" r="5" fill="#ead093"/><circle cx="279" cy="99" r="5" fill="#ead093"/><circle cx="351" cy="68" r="5" fill="#ead093"/>
+        <path d="M126 153c77-23 161-27 251-5l-13 21c-84-20-157-15-238 9z" fill="#704b40" stroke="#c4a26c" stroke-width="2"/>
+        <circle cx="176" cy="28" r="1.6" fill="#fff0d0"/><circle cx="335" cy="122" r="1.4" fill="#fff0d0"/>
+      </g>
+
+      <path id="route-line" d="M306 786c100-44 142-88 174-154 31-62 68-109 133-142 72-36 137-49 201-75" fill="none" stroke="#f1d39c" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="700" stroke-dashoffset="700" opacity=".85"/>
+      <g id="route-dots" fill="#f1d39c">
+        <circle cx="306" cy="786" r="5" opacity="0"/><circle cx="480" cy="632" r="4" opacity="0"/>
+        <circle cx="613" cy="490" r="4" opacity="0"/><circle cx="814" cy="415" r="6" opacity="0"/>
+      </g>
+
+      <g id="dust" fill="#f2dcb5" opacity=".7">
+        <circle id="dust-a" cx="430" cy="500" r="2.2"/><circle id="dust-b" cx="790" cy="270" r="1.6"/>
+        <circle id="dust-c" cx="1280" cy="435" r="2"/><circle id="dust-d" cx="640" cy="650" r="1.7"/>
+        <circle id="dust-e" cx="1430" cy="285" r="1.4"/><circle id="dust-f" cx="920" cy="548" r="1.6"/>
+      </g>
+      <rect width="1600" height="900" fill="url(#grain)" opacity=".22" pointer-events="none"/>
+    </svg>
+
+    <div class="prompt" id="prompt" aria-hidden="true">
+      <span>Click anywhere to begin</span>
+      <svg viewBox="0 0 240 28" class="prompt-flourish"><path d="M5 15c38-1 53-1 72 0 8 0 13-4 20-9 8-6 15-1 10 5-3 3-8 2-9-1m0 5c28-1 60-1 137 0" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="218" cy="15" r="2" fill="currentColor"/></svg>
+    </div>
+    <span class="sr-only" id="announcement" aria-live="polite">An animated clockwork observatory. Click anywhere to begin.</span>
+  </main>
+</body>
+</html>

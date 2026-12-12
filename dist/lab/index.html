@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Fifteen generative studies from the EMERGENCE exhibition.">
+  <title>Lab — EMERGENCE</title>
+  <link rel="icon" href="../assets/emergence.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/lab.css">
+  <script src="../assets/lab.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to studies</a>
+  <header class="lab-header wrap">
+    <a class="wordmark" href="../">EMERGENCE</a>
+    <a class="back-link" href="../">Exhibition</a>
+  </header>
+
+  <main class="wrap" id="gallery" tabindex="-1">
+    <header class="lab-heading">
+      <h1>Lab</h1>
+      <p>Generative studies</p>
+    </header>
+
+    <div class="lab-grid">
+      <nav class="study-index" aria-label="Study index">
+        <h2>Index</h2>
+        <ol>
+          <li><a href="#origin" data-study="origin" aria-current="true"><span>001</span> Origin</a></li>
+          <li><a href="#flow" data-study="flow"><span>002</span> Flow</a></li>
+          <li><a href="#resonance" data-study="resonance"><span>003</span> Resonance</a></li>
+          <li><a href="#interference" data-study="interference"><span>004</span> Interference</a></li>
+          <li><a href="#fragments" data-study="fragments"><span>005</span> Fragments</a></li>
+          <li><a href="#folding" data-study="folding"><span>006</span> Folding</a></li>
+          <li><a href="#gravity" data-study="gravity"><span>007</span> Gravity</a></li>
+          <li><a href="#recursion" data-study="recursion"><span>008</span> Recursion</a></li>
+          <li><a href="#dimension" data-study="dimension"><span>009</span> Dimension</a></li>
+          <li><a href="#equilibrium" data-study="equilibrium"><span>010</span> Equilibrium</a></li>
+          <li><a href="#entropy" data-study="entropy"><span>011</span> Entropy</a></li>
+          <li><a href="#continuum" data-study="continuum"><span>012</span> Continuum</a></li>
+          <li><a href="#lattice" data-study="lattice"><span>013</span> Lattice</a></li>
+          <li><a href="#reflection" data-study="reflection"><span>014</span> Reflection</a></li>
+          <li><a href="#emergence" data-study="emergence"><span>015</span> Emergence</a></li>
+        </ol>
+        <div class="study-picker">
+          <label for="study-select">Study</label>
+          <select id="study-select"></select>
+        </div>
+      </nav>
+
+      <section class="work" aria-labelledby="study-name">
+        <figure class="work-figure">
+          <div class="stage">
+            <canvas id="study-canvas" width="960" height="560" role="img" aria-labelledby="study-name" aria-describedby="study-description">Live drawing requires canvas support.</canvas>
+            <p id="stage-error" role="status" hidden>Live drawing is unavailable in this browser.</p>
+          </div>
+          <figcaption class="work-caption">
+            <div class="work-copy" aria-live="polite">
+              <h2 id="study-name">Origin</h2>
+              <p id="study-description">A curve wound into a ribbon.</p>
+            </div>
+            <div class="work-actions">
+              <button type="button" id="playback">Pause</button>
+              <button type="button" id="save">Export PNG</button>
+            </div>
+          </figcaption>
+        </figure>
+        <noscript><p>Enable JavaScript to run the studies.</p></noscript>
+        <div class="parameters" role="group" aria-label="Study parameters">
+          <div class="parameter">
+            <label for="frequency">Frequency</label><output id="frequency-value" for="frequency">50</output>
+            <input id="frequency" type="range" min="0" max="100" value="50">
+          </div>
+          <div class="parameter">
+            <label for="amplitude">Amplitude</label><output id="amplitude-value" for="amplitude">50</output>
+            <input id="amplitude" type="range" min="0" max="100" value="50">
+          </div>
+          <div class="parameter">
+            <label for="density">Density</label><output id="density-value" for="density">50</output>
+            <input id="density" type="range" min="0" max="100" value="50">
+          </div>
+          <div class="parameter">
+            <label for="rotation">Rotation</label><output id="rotation-value" for="rotation">0°</output>
+            <input id="rotation" type="range" min="-180" max="180" value="0">
+          </div>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <p id="notice" class="sr-only" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+You · Knowledge
+AT-006  Computer Science
+
+What survives a single step of an algorithm? Two small programs make their working memory visible.
+
+Notes
+Trace each update on a short input and write down one fact that remains true.

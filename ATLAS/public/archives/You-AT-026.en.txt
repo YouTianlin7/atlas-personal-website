@@ -1,0 +1,7 @@
+You · Knowledge
+AT-026  Algorithms
+
+Two short loops show how a running summary and a shrinking search interval work.
+
+Notes
+Write down the initial state, trace the updates and inspect the state at termination.

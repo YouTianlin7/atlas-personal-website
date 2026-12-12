@@ -1,0 +1,7 @@
+You · Knowledge
+AT-042  Quantitative Finance
+
+A demonstration archive referencing shared regression methods. No actual strategies, backtests or return claims are included.
+
+Notes
+Examples demonstrate navigation and do not claim personal study or research accomplishments.

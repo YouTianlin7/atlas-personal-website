@@ -1,0 +1,26 @@
+:root { background: #eae7e1; color: #20231d; font: 15px/1.45 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 32px, 1440px); margin: 0 auto; padding: 18px 0 32px; }
+.review-header, .review-header > div, .review-presets, .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.review-header { justify-content: space-between; }
+h1 { margin: 0; font: 500 34px Baskerville, Georgia, serif; }
+a { color: #5f4b36; text-underline-offset: .2em; }
+fieldset { margin: 16px 0 10px; padding: 10px 14px 14px; min-inline-size: 0; border: 1px solid #756d5c61; }
+legend { padding: 0 8px; }
+fieldset button, fieldset select { min-height: 34px; padding: 0 8px; color: inherit; background: #f8f6f0; border: 1px solid #756d5c61; font: inherit; }
+fieldset button:hover, fieldset button:focus-visible { border-color: #906a3e; }
+.review-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 10px 20px; margin: 12px 0; }
+.review-sliders label { display: grid; grid-template-columns: 108px minmax(0, 1fr) 4ch; align-items: center; gap: 6px; }
+.review-sliders input { width: 100%; accent-color: #906a3e; }
+.review-sliders output { font: 12px ui-monospace, monospace; }
+.review-actions label { display: flex; align-items: center; gap: 6px; }
+#status { min-height: 22px; color: #615e54; }
+#review-window { position: relative; margin-inline: auto; overflow: hidden; background: #eae7e1; }
+#stage { position: absolute; top: 0; left: 0; transform-origin: 0 0; isolation: isolate; overflow: hidden; }
+#stage .brand { position: absolute; z-index: 8; pointer-events: none; }
+#stage button { font: inherit; cursor: pointer; }
+#stage[data-layout="compact"], #stage[data-layout="portrait"] { --edge: 20px; }
+#stage[data-layout="compact"] .brand, #stage[data-layout="portrait"] .brand { top: 19px; gap: 6px; }
+#stage[data-layout="compact"] .brand-lockup h1, #stage[data-layout="portrait"] .brand-lockup h1 { font-size: 35px; }
+#stage[data-layout="compact"] .brand-emblem, #stage[data-layout="portrait"] .brand-emblem { width: 25px; }

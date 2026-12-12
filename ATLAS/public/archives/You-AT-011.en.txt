@@ -1,0 +1,7 @@
+You · Research
+AT-011  Data Analysis
+
+Describe a set of numbers before trying to explain it.
+
+Notes
+Compare the mean and median of 1, 2, 3, 4 and 10. Replace 10 with 100 and see which statistic moves.

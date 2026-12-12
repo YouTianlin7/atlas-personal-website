@@ -1,0 +1,7 @@
+You · Research
+AT-009  Geometry Study
+
+Study sections, projections and occlusion with simple solids.
+
+Notes
+Imagine a plane passing through a cube. Slowly change its angle and follow the number of edges in the section.

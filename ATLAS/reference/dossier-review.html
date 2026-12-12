@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>You · Dossier visual review</title>
+  <link rel="stylesheet" href="./dossier-review.css">
+  <script type="module" src="./dossier-review.ts"></script>
+</head>
+<body>
+  <main>
+    <header class="review-header">
+      <h1>Dossier visual review</h1>
+      <div><a href="/?dossier=overview">Open live dossier</a><a href="?lang=zh">中文纸面</a></div>
+    </header>
+    <fieldset id="review-controls" disabled>
+      <legend>Frame</legend>
+      <div class="review-presets" id="presets">
+        <button type="button" data-pose="0,0,0">Closed dossier</button>
+        <button type="button" data-pose="0.25,0,0">Cover sliding</button>
+        <button type="button" data-pose="0.52,0,0">Paper release</button>
+        <button type="button" data-pose="1,0,0">Orbit</button>
+        <button type="button" data-pose="1,0,22">Orbit turning</button>
+        <button type="button" data-pose="1,0.48,0">Reading extraction</button>
+        <button type="button" data-pose="1,1,0">Reading</button>
+        <button type="button" data-pose="0.46,0,0">Paper return</button>
+      </div>
+      <div class="review-sliders">
+        <label>Open progress <input id="opening" type="range" min="0" max="1" step="0.001" value="0"><output id="opening-value">0.000</output></label>
+        <label>Reading progress <input id="reading" type="range" min="0" max="1" step="0.001" value="0"><output id="reading-value">0.000</output></label>
+        <label>Orbit offset <input id="angle" type="range" min="-180" max="180" step="0.1" value="0"><output id="angle-value">0°</output></label>
+      </div>
+      <div class="review-actions">
+        <label>Document <select id="document"></select></label>
+        <label>Viewport <select id="layout">
+          <option value="desktop">Desktop 1920 × 1080</option>
+          <option value="compact">Tablet 900 × 640</option>
+          <option value="portrait">Phone 390 × 844</option>
+        </select></label>
+        <label>Speed <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+        <button id="open-play" type="button">Play opening</button>
+        <button id="close-play" type="button">Play closing</button>
+        <button id="read-play" type="button">Play extraction</button>
+        <button id="pause" type="button">Pause</button>
+        <button id="export" type="button">Export model PNG</button>
+        <button id="contact-sheet" type="button">Export keyframes PNG</button>
+      </div>
+    </fieldset>
+    <p id="status" role="status">Loading the live Three.js scene…</p>
+    <div id="review-frame">
+      <div id="review-window">
+        <div id="stage" data-mode="archive" data-dossier="overview" data-layout="desktop">
+          <header class="brand"></header>
+          <div id="dossier-root"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

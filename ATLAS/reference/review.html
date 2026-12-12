@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>You · 视觉审阅台</title>
+  <link rel="stylesheet" href="./review-studio.css">
+  <script type="module" src="./review-studio.js"></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <p class="marker">You</p>
+        <h1>视觉审阅台</h1>
+      </div>
+      <a href="/?scene=archive" target="_blank" rel="noopener">打开互动大厅</a>
+    </header>
+    <div class="views">
+      <figure>
+        <figcaption><span>参考 / A</span><span id="reference-caption">等待选择</span></figcaption>
+        <div class="media reference">
+          <img id="reference" alt="审阅参考" hidden>
+          <p id="reference-placeholder">打开一张本地图片，或把右侧当前帧设为 A。</p>
+        </div>
+      </figure>
+      <figure>
+        <figcaption><span>实时渲染 / B</span><span id="stats">正在载入 Three.js 场景…</span></figcaption>
+        <iframe class="media" id="scene" title="中央档案大厅实时渲染"></iframe>
+      </figure>
+    </div>
+    <div class="row controls">
+      <label class="upload"><span>选择参考图</span><input id="reference-file" type="file" accept="image/*"></label>
+      <button id="pin" type="button" data-ready disabled>存为 A</button>
+      <button id="swap" type="button" disabled>交换 A/B</button>
+      <button id="export" type="button" data-ready disabled>导出 B PNG</button>
+    </div>
+    <section class="timeline" aria-label="阵列运动时间轴">
+      <div class="row">
+        <button id="play" type="button" data-ready disabled>播放</button>
+        <button id="previous" type="button" data-ready disabled aria-label="前一帧">−1 帧</button>
+        <button id="next" type="button" data-ready disabled aria-label="后一帧">+1 帧</button>
+        <label>速度 <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label>
+        <output id="stamp" for="time"></output>
+      </div>
+      <input id="time" data-ready disabled aria-label="时间位置" type="range" min="0" max="13.08" step="any" value="4.64">
+      <div class="row markers">
+        <button type="button" data-time="0.17" data-ready disabled>阵列入场</button>
+        <button type="button" data-time="1.42" data-ready disabled>阵列波浪</button>
+        <button type="button" data-time="4.64" data-ready disabled>大厅构图</button>
+        <button type="button" data-time="6.25" data-ready disabled>档案抽取</button>
+        <button type="button" data-time="12.85" data-ready disabled>光学近景</button>
+      </div>
+    </section>
+    <section class="parameters" aria-label="相机与材质参数">
+      <div class="row">
+        <label><input id="fixed" type="checkbox" data-ready disabled> 固定当前机位</label>
+        <button id="reset" type="button" data-ready disabled>恢复场景参数</button>
+      </div>
+      <div class="sliders">
+        <label>水平角偏移 <output for="yaw"></output><input id="yaw" data-tune type="range" min="-12" max="12" step="0.25" value="0"></label>
+        <label>俯角偏移 <output for="pitch"></output><input id="pitch" data-tune type="range" min="-8" max="8" step="0.25" value="0"></label>
+        <label>视角倍率 <output for="fov"></output><input id="fov" data-tune type="range" min="0.7" max="1.45" step="0.01" value="1"></label>
+        <label>曝光倍率 <output for="exposure"></output><input id="exposure" data-tune type="range" min="0.6" max="1.45" step="0.01" value="1"></label>
+        <label>灯光强度倍率 <output for="lighting"></output><input id="lighting" data-tune type="range" min="0.2" max="1.8" step="0.01" value="1"></label>
+        <label>档案表面粗糙度偏移 <output for="roughness"></output><input id="roughness" data-tune type="range" min="-0.25" max="0.4" step="0.01" value="0"></label>
+      </div>
+    </section>
+    <p id="notice" role="status">参数只作用于审阅场景。时间轴用于观察阵列运动；导出的 PNG 包含三维画面。</p>
+  </main>
+</body>
+</html>

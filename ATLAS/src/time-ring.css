@@ -1,0 +1,363 @@
+.time-ring {
+  --time-night: 0%;
+  --time-background: color-mix(in srgb, #f1f0eb, #282d2e var(--time-night));
+  --time-ink: color-mix(in srgb, #343e40, #e1ddd1 var(--time-night));
+  --time-quiet: color-mix(in srgb, #5a6060, #c0bdb0 var(--time-night));
+  --time-focus: color-mix(in srgb, #786949, #c6b591 var(--time-night));
+  --time-life-ink: color-mix(in srgb, #45575f, #afbfc4 var(--time-night));
+  --time-life-metal: color-mix(in srgb, #8d7956, #baa886 var(--time-night));
+  --time-life-paper: var(--time-background);
+  --time-note-metal: color-mix(in srgb, #9d8256, #beab85 var(--time-night));
+  --time-serifs: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --time-margin-inline: clamp(22px, 5.2vw, 96px);
+  --time-left: max(var(--time-margin-inline), calc(env(safe-area-inset-left) + 12px));
+  --time-right: max(var(--time-margin-inline), calc(env(safe-area-inset-right) + 12px));
+  --time-margin-top: max(6.6dvh, calc(env(safe-area-inset-top) + 10px));
+  --time-material: 0;
+  --time-paper-reveal: 0;
+  overflow: hidden;
+  overflow: clip;
+  color: var(--time-ink);
+  background: var(--time-background);
+  font-family: var(--time-serifs);
+}
+
+.time-ring[data-time-theme="dark"] {
+  --time-night: 100%;
+  color-scheme: dark;
+}
+
+/* A broad dusk moves from the hanging star across the paper. At sunrise
+   the last light left at the far corners returns along the same path. */
+.time-ring[data-twilight] {
+  --time-sky-wash: radial-gradient(circle farthest-corner at var(--pin-x) var(--pin-y),
+    #282d2e calc(var(--time-tide) - 46%),
+    #343f45 calc(var(--time-tide) - 24%),
+    #697681 calc(var(--time-tide) - 6%),
+    #b5aba0 calc(var(--time-tide) + 10%),
+    #e8dfce calc(var(--time-tide) + 28%),
+    #f1f0eb calc(var(--time-tide) + 46%));
+  background-image: var(--time-sky-wash);
+}
+.time-ring[data-twilight] [data-orbit-clear] { opacity: calc(var(--time-clearance) * .89); }
+
+.time-ring::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: var(--time-paper-reveal);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='156' height='156'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.036' filter='url(%23grain)'/%3E%3C/svg%3E") left top / 156px 156px repeat;
+}
+
+.time-ring__heading {
+  position: absolute;
+  inset: var(--time-margin-top) auto auto var(--time-left);
+  z-index: 3;
+  margin: 0;
+  font-size: clamp(23px, 2.35vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: .15em;
+  outline: none;
+}
+
+.time-ring__clock {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.time-ring__material { opacity: var(--time-material); }
+
+.time-ring__life,
+.time-ring__milestones {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.time-ring__life { z-index: 1; opacity: var(--time-paper-reveal); }
+.time-ring__milestones { z-index: 2; }
+
+.time-ring__transit,
+.time-ring__milestone {
+  position: absolute;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  top: 0;
+  left: 0;
+  place-items: center;
+  padding: 0;
+  border: none;
+  color: var(--time-ink);
+  background: transparent;
+  font: inherit;
+  transform: translate(var(--anchor-x, 0), var(--anchor-y, 0)) translate(-50%, -50%);
+}
+
+.time-ring__milestone::before,
+.time-ring__transit::before {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--time-note-metal);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--time-background);
+  background: var(--time-note-metal);
+  content: "";
+}
+
+.time-ring__milestone::before {
+  box-shadow: inset 0 0 0 3px var(--time-background), 0 0 0 2px var(--time-background);
+}
+
+.time-ring__milestone[data-major="true"]::before {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.time-ring__milestone[data-inspecting]::after,
+.time-ring__milestone:focus-visible::after {
+  position: absolute;
+  inset: 1px;
+  border: 1px solid var(--time-note-metal);
+  outline: 1px dotted var(--time-note-metal);
+  outline-offset: 3px;
+  border-radius: 50%;
+  content: "";
+}
+
+.time-ring__milestone:focus-visible { outline: none; }
+.time-ring__milestone[data-inspecting] { z-index: 1; }
+
+.time-ring__transit {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .32s ease, visibility .32s;
+}
+
+.time-ring__transit::before {
+  width: 19px;
+  height: 29px;
+  background: var(--time-life-metal);
+  clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
+}
+
+.time-ring__milestone-label {
+  --gap-x: 20px;
+  --gap-y: 30px;
+  --ink-x: calc(0px - var(--anchor-x) - var(--gap-x));
+  --ink-y: calc(0px - var(--anchor-y) - var(--gap-y) - 1px);
+  position: absolute;
+  max-width: var(--time-caption-room, 240px);
+  width: max-content;
+  inset: calc(50% + var(--gap-y)) auto auto calc(50% + var(--gap-x));
+  border-top: 1px solid var(--time-note-metal);
+  background: var(--time-background);
+  font-size: clamp(13px, 1.06vw, 16px);
+  letter-spacing: .04em;
+  line-height: 1.4;
+  text-align: start;
+  text-wrap: balance;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .26s ease, visibility .26s;
+}
+
+.time-ring__milestone-label > span {
+  display: grid;
+  padding: 5px 8px;
+  gap: 4px;
+}
+
+.time-ring__milestone-label::before {
+  position: absolute;
+  bottom: 100%;
+  right: 100%;
+  width: 25px;
+  height: 1px;
+  background: var(--time-note-metal);
+  transform: rotate(57deg);
+  transform-origin: right center;
+  content: "";
+}
+
+[data-label-side="left"] .time-ring__milestone-label {
+  --ink-x: calc(100% + 100vw - var(--anchor-x) + var(--gap-x));
+  right: calc(50% + var(--gap-x));
+  left: auto;
+  text-align: end;
+}
+
+[data-label-height="above"] .time-ring__milestone-label {
+  --ink-y: calc(100% + 100dvh - var(--anchor-y) + var(--gap-y) + 1px);
+  top: auto;
+  bottom: calc(50% + var(--gap-y));
+  border-top: none;
+  border-bottom: 1px solid var(--time-note-metal);
+}
+
+[data-label-height="above"] .time-ring__milestone-label::before { top: 100%; transform: rotate(-57deg); }
+[data-label-side="left"] .time-ring__milestone-label::before {
+  right: auto;
+  left: 100%;
+  transform-origin: left center;
+  transform: rotate(-57deg);
+}
+[data-label-side="left"][data-label-height="above"] .time-ring__milestone-label::before { transform: rotate(57deg); }
+
+.time-ring__transit[data-travelling],
+.time-ring__transit[data-inspecting],
+[data-inspecting]:not([data-homing]) .time-ring__milestone-label {
+  visibility: visible;
+  opacity: 1;
+}
+
+.time-ring__milestone-period {
+  color: var(--time-quiet);
+  font-size: 11px;
+  letter-spacing: .075em;
+}
+
+.time-ring [data-dial-ambient] {
+  transform-origin: 0 0;
+  rotate: var(--time-vernier-trim, 0deg);
+  animation: time-ring-vernier 31s ease-in-out infinite paused;
+}
+.time-ring[data-time-ambient="true"] [data-dial-ambient] { animation-play-state: running; }
+@keyframes time-ring-vernier {
+  0%, 100% { transform: rotate(0deg); }
+  44% { transform: rotate(16deg); }
+  76% { transform: rotate(12deg); }
+}
+.time-ring:not([data-time-ready="true"]) .time-ring__life { visibility: hidden; }
+
+.time-ring__clock--over { cursor: grab; }
+.time-ring__clock[data-dragging] { cursor: grabbing; }
+
+.time-ring__control {
+  pointer-events: none;
+  outline: none;
+}
+
+.time-ring__clock:has([data-ring-control="day"]:focus-visible) [data-sun-rails] > path[stroke],
+.time-ring__clock:has([data-ring-control="month"]:focus-visible) [data-lunar-rail]:first-child,
+.time-ring__clock:has([data-ring-control="month"]:focus-visible) [data-lunar-rail]:last-child,
+.time-ring__clock:has([data-ring-control="year"]:focus-visible) [data-orbit-primary] {
+  stroke: var(--time-focus);
+  stroke-width: 1.65;
+}
+
+.time-ring__date {
+  position: absolute;
+  inset: var(--time-margin-top) var(--time-right) auto auto;
+  z-index: 3;
+  display: block;
+  margin: 0;
+  color: var(--time-quiet);
+  font-size: clamp(15px, 1.42vw, 21px);
+  line-height: clamp(25px, 2.59vw, 37px);
+  letter-spacing: .075em;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-ring [data-dial-ambient] { animation: none; }
+  .time-ring__milestone-label, .time-ring__transit { transition: none; }
+}
+
+.time-ring:not([data-time-ready="true"]) .time-ring__clock { pointer-events: none; }
+
+.time-ring__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.time-ring__heading, .time-ring__date {
+  --ink-x: calc(0px - var(--time-left));
+  --ink-y: calc(0px - var(--time-margin-top));
+  pointer-events: none;
+}
+.time-ring__heading::before, .time-ring__date::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  padding: 18px;
+  z-index: -1;
+  /* Sample the same sky under the letters even when a bright star passes.
+     Position against the text box, then feather into the surrounding sky. */
+  background-color: var(--time-background);
+  background-image: var(--time-sky-wash, none);
+  background-origin: content-box;
+  background-position: var(--ink-x) var(--ink-y);
+  background-size: 100vw 100dvh;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent),
+    linear-gradient(to bottom, transparent, black 16px, black calc(100% - 16px), transparent);
+  mask-composite: intersect;
+}
+
+/* Keep the ink above the paper knockout, including the first and last
+   frames. Match the sky's radius without a fixed background on mobile. */
+.time-ring__date {
+  --ink-x: calc(100% + var(--time-right));
+  --paper-type: #5a6060;
+  --night-type: #c0bdb0;
+}
+.time-ring__heading > span, .time-ring__date > span { display: block; }
+@supports (background-clip: text) {
+  .time-ring[data-twilight] .time-ring__milestone-label {
+    background: var(--time-sky-wash) var(--ink-x) var(--ink-y) / 100vw 100dvh no-repeat;
+  }
+  .time-ring[data-twilight] .time-ring__milestone-period { color: inherit; }
+  .time-ring[data-twilight] :is(.time-ring__heading, .time-ring__date, .time-ring__milestone-label) > span {
+    /* A single boundary exchanges dark ink for ivory. Interpolating the
+       two colours would make each stroke vanish against the midtones. */
+    --edge: calc(var(--time-tide) - 5%);
+    background: radial-gradient(circle farthest-corner at var(--pin-x) var(--pin-y),
+      var(--night-type,#e1ddd1) calc(var(--edge) - 24%),
+      #fffae8 var(--edge),
+      #121b1e var(--edge),
+      var(--paper-type,#343e40) calc(var(--edge) + 28%))
+      var(--ink-x) var(--ink-y) / 100vw 100dvh no-repeat;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  .time-ring {
+    --time-margin-top: max(5.5dvh, calc(env(safe-area-inset-top) + 12px));
+  }
+  .time-ring__date {
+    --time-bottom: max(12px, calc(env(safe-area-inset-bottom) + 10px));
+    --ink-x: calc(0px - var(--time-left));
+    --ink-y: calc(100% + var(--time-bottom));
+    inset: auto auto var(--time-bottom) var(--time-left);
+  }
+}
+
+@media (max-width: 350px) and (orientation: portrait) {
+  .time-ring__date { font-size: 13px; letter-spacing: .04em; -webkit-text-stroke-width: .2px; }
+  .time-ring__milestone-label { font-size: 12px; letter-spacing: .01em; }
+  .time-ring__milestone-label > span { padding-inline: 5px; }
+}
+
+@media (max-height: 530px) and (orientation: landscape) {
+  .time-ring { --time-margin-top: max(5.3dvh, calc(env(safe-area-inset-top) + 8px)); }
+  .time-ring__heading { font-size: 23px; }
+}

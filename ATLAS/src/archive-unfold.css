@@ -1,0 +1,238 @@
+/* The surrounding archive remains the scene for the entire handoff. */
+#stage[data-unfold] {
+  --unfold-ink-color: #f0eee4;
+  --unfold-copy: #dbdcd0;
+  --unfold-muted: #b7c1b6;
+  --unfold-accent: #ecc990;
+  --unfold-line: #5b6860a6;
+  --unfold-surface: linear-gradient(137deg, #272f2b, #1c2322 49%, #151b1b);
+  --unfold-code-font: 500 max(13px, calc(12px / var(--stage-scale, 1)))/1.2 var(--atlas-mono);
+  --unfold-code-spacing: .075em;
+  --unfold-controls-top: 141px;
+  --unfold-content-top: max(202px, 20%);
+  --unfold-content-bottom: max(75px, 9.5%);
+  --unfold-content-edge: max(var(--edge), 11%, calc((100% - 980px) / 2));
+}
+
+#archive-unfold {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#archive-unfold[hidden] { display: none; }
+#archive-unfold .unfold-shade {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 65%, #222b2885 2%, #33393238 49%, transparent 82%);
+  opacity: var(--unfold-room, 0);
+}
+#archive-unfold :is(.unfold-object, .unfold-cover, .unfold-title, .unfold-code) {
+  position: absolute;
+}
+#archive-unfold .unfold-object {
+  z-index: 5;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+/* Keep the hinge above the article while its dark base blends into the live reader. */
+#archive-unfold .unfold-object::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #4d5852;
+  border-radius: 6px;
+  background: var(--unfold-surface);
+  box-shadow: 0 10px 24px #12171842;
+  opacity: calc(1 - var(--unfold-ink, 0));
+}
+#archive-unfold .unfold-object::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #d7b783;
+  opacity: calc(var(--unfold-spread, 0) * (1 - var(--unfold-reader, 0)));
+}
+#archive-unfold .unfold-cover {
+  z-index: 1;
+  inset: -1px auto auto -1px;
+  transform-origin: 2px center;
+  transform: perspective(570px) rotateY(var(--unfold-hinge, 0deg));
+  backface-visibility: hidden;
+  opacity: var(--unfold-cover, 1);
+  overflow: hidden;
+  border: 1px solid #cec9b6;
+  border-bottom-color: #9c9886;
+  border-inline-start: 2px solid #a68a62;
+  border-radius: 5px;
+  color: #242927;
+  background: linear-gradient(145deg, #e0ddce 0%, #c7c7b9 52%, #b4baad 100%);
+  box-shadow: inset -3px -4px 0 #333b2b1c, inset 0 1px 0 #f7f0dcad, 0 2px 6px #0e14116b;
+}
+#archive-unfold .unfold-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto auto 12% 13%;
+  width: 32%;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, #7d8277aa 0 1px, transparent 1px 4px);
+  opacity: .73;
+}
+#archive-unfold .unfold-title {
+  inset: var(--unfold-cover-title-y, 28%) 7px auto var(--unfold-cover-title-x, 12%);
+  font: 600 clamp(12px, 1.65vw, 23px)/1.15 var(--atlas-serif);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#archive-unfold .unfold-code {
+  z-index: 5;
+  inset: 0 auto auto 0;
+  color: color-mix(in srgb, #51584c, var(--unfold-accent) var(--unfold-code-light, 0%));
+}
+#archive-unfold .unfold-code,
+#stage[data-unfold] #detail-content .detail-kicker > span:last-child:not(:only-child) {
+  font: var(--unfold-code-font);
+  letter-spacing: var(--unfold-code-spacing);
+  white-space: nowrap;
+}
+
+#stage[data-unfold] .detail-ui :is(.back-button, .relation-return, .viewer-open) {
+  color: var(--atlas-ink);
+  min-height: max(44px, calc(44px / var(--stage-scale, 1)));
+}
+#stage[data-unfold] .detail-ui :is(.back-button, .relation-return, .viewer-open):is(:hover, :focus-visible) {
+  color: var(--atlas-signal);
+}
+#stage[data-unfold] .detail-ui .back-button {
+  top: var(--unfold-controls-top);
+  gap: 9px;
+}
+#stage[data-unfold] .detail-ui .back-button span {
+  font: 500 max(15px, calc(13px / var(--stage-scale, 1)))/1.2 var(--atlas-sans);
+  letter-spacing: 0;
+}
+#stage[data-unfold] .detail-ui .relation-return {
+  inset: var(--unfold-controls-top) auto auto max(18%, calc(var(--edge) + 179px));
+  max-width: 46%;
+  font: 500 max(15px, calc(13px / var(--stage-scale, 1)))/1.25 var(--atlas-sans);
+}
+#stage[data-unfold] .detail-ui .object-caption {
+  inset: var(--unfold-controls-top) var(--edge) auto auto;
+}
+#stage[data-unfold] .detail-ui .object-caption > span { display: none; }
+#stage[data-unfold] .detail-ui .viewer-open { margin: 0; }
+#stage[data-unfold] .detail-ui .viewer-open[hidden] { display: none; }
+
+#stage[data-unfold] #detail-content {
+  --atlas-ink: var(--unfold-ink-color);
+  --atlas-muted: var(--unfold-muted);
+  --atlas-signal: var(--unfold-accent);
+  --atlas-line: var(--unfold-line);
+  inset: var(--unfold-content-top) var(--unfold-content-edge) var(--unfold-content-bottom);
+  width: auto;
+  max-height: none;
+  padding: clamp(30px, 3.8vw, 56px) clamp(27px, 4vw, 62px);
+  color-scheme: dark;
+  color: var(--unfold-ink-color);
+  background: var(--unfold-surface);
+  border: 1px solid #4d5852;
+  border-inline-start: 2px solid #d7b783;
+  border-radius: 7px;
+  box-shadow: 0 14px 28px #0d141341;
+  opacity: var(--unfold-reader, 0) !important;
+  clip-path: var(--unfold-clip, inset(100%));
+  translate: 0 0 !important;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #89978d #1c2322;
+}
+#stage[data-unfold] #detail-content > * {
+  opacity: var(--unfold-ink, 0);
+  max-inline-size: 74ch;
+}
+#stage[data-unfold] #detail-content .detail-kicker {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font: 450 max(13px, calc(12px / var(--stage-scale, 1)))/1.35 var(--atlas-sans);
+  letter-spacing: 0;
+  color: var(--unfold-muted);
+}
+#stage[data-unfold] #detail-content .detail-kicker > span:last-child:not(:only-child) {
+  order: -1;
+  color: var(--unfold-accent);
+  opacity: var(--unfold-mark, 0);
+}
+#stage[data-unfold] #detail-content > h2 {
+  margin: 11px 0 10px;
+  font: 550 max(37px, calc(33px / var(--stage-scale, 1)))/1.12 var(--atlas-serif);
+  letter-spacing: -.033em;
+  overflow-wrap: anywhere;
+}
+#stage[data-unfold] #detail-content :is(h2, h3, h4, strong) { color: var(--unfold-ink-color); }
+#stage[data-unfold] #detail-content :is(p, li, dd, .reader-markdown) { color: var(--unfold-copy); }
+#stage[data-unfold] #detail-content :is(.detail-kicker, .knowledge-demo, .panel-label, .detail-footnote, .metadata dt, .log-row b) {
+  color: var(--unfold-muted);
+}
+#stage[data-unfold] #detail-content .detail-tabs {
+  margin-top: clamp(15px, 2vw, 24px);
+  gap: clamp(12px, 1.65vw, 29px);
+  border-color: var(--unfold-line);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+#stage[data-unfold] #detail-content .detail-tabs button { flex: 0 0 auto; }
+#stage[data-unfold] #detail-content .detail-tabs button:focus-visible { outline-offset: -3px; }
+#stage[data-unfold] #detail-content .tab-indicator { bottom: 0; background: var(--unfold-accent); }
+#stage[data-unfold] #detail-content .tab-panel {
+  height: auto;
+  padding-top: clamp(15px, 2vw, 26px);
+  overflow: visible;
+}
+#stage[data-unfold] #detail-content :is(.tab-panel > p, .reader-notes, .reader-markdown) {
+  font: 400 max(18px, calc(16px / var(--stage-scale, 1)))/1.75 var(--atlas-sans);
+}
+#stage[data-unfold] #detail-content .tab-panel > p {
+  margin: 0 0 .95em;
+  text-align: start;
+}
+#stage[data-unfold] #detail-content :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--unfold-accent);
+}
+
+#stage[data-unfold][data-layout="compact"] {
+  --unfold-controls-top: 63px;
+  --unfold-content-top: 111px;
+  --unfold-content-bottom: 19px;
+  --unfold-content-edge: var(--edge);
+}
+#stage[data-unfold][data-layout="compact"] #detail-content {
+  padding: clamp(18px, 2.8vw, 32px);
+}
+#stage[data-unfold][data-layout="portrait"] {
+  --unfold-controls-top: 64px;
+  --unfold-content-top: calc(var(--unfold-controls-top) + 53px);
+  --unfold-content-bottom: calc(44px + env(safe-area-inset-bottom));
+  --unfold-content-edge: var(--edge);
+  --unfold-code-spacing: .04em;
+}
+#stage[data-unfold][data-layout="portrait"] .detail-ui .relation-return {
+  inset: var(--unfold-controls-top) var(--edge) auto auto;
+  max-width: 44%;
+}
+#stage[data-unfold][data-layout="portrait"] .detail-ui .object-caption {
+  inset: auto auto env(safe-area-inset-bottom) var(--edge);
+}
+#stage[data-unfold][data-layout="portrait"] #detail-content {
+  padding: 21px 16px 30px;
+  box-shadow: 0 8px 26px #0d141342;
+}
+#stage[data-unfold][data-layout="portrait"] #detail-content > h2 { font-size: clamp(27px, 8.2vw, 33px); }
+#stage[data-unfold][data-layout="portrait"] #detail-content :is(.tab-panel > p, .reader-notes, .reader-markdown) { font-size: 16px; }

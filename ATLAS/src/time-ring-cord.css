@@ -1,0 +1,66 @@
+.time-ring {
+  --pin-x: 61.3%;
+  --pin-y: clamp(72px, 12.6dvh, 126px);
+  --pin-size: clamp(51px, 6.95vh, 68px);
+}
+
+.time-ring__pull {
+  --pin-edge: color-mix(in srgb, #84612f, #f8d794 var(--time-night));
+  --pin-heart: color-mix(in srgb, #32484e, #fff4cd var(--time-night));
+  position: absolute;
+  left: var(--pin-x);
+  top: var(--pin-y);
+  width: var(--pin-size);
+  height: var(--pin-size);
+  margin: 0;
+  padding: 0;
+  z-index: 4;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--time-ink);
+  overflow: visible;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: 50% calc(50% - var(--pin-y));
+  transform: translate(-50%, -50%) rotate(var(--cord-angle, 0deg)) translateY(calc(var(--cord-entry, 0px) + var(--cord-draw, 0px)));
+}
+.time-ring__pull:disabled { pointer-events: none; }
+.time-ring__pull:active { cursor: grabbing; }
+.time-ring__pull:focus-visible { outline: 1px dotted var(--time-focus); outline-offset: 3px; }
+.time-ring__pull svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.time-ring__pull:enabled .time-pull__thread {
+  pointer-events: stroke;
+}
+.time-pull__gem {
+  transition: transform .53s ease;
+}
+.time-pull__light {
+  opacity: .21;
+  transition: opacity .55s ease;
+}
+.time-ring[data-time-theme="dark"] .time-pull__light { opacity: .62; }
+.time-ring__pull:is(:focus-visible,:active) .time-pull__light { opacity: .94; }
+@media (hover: hover) {
+  .time-ring__pull:hover .time-pull__light { opacity: .91; }
+  .time-ring__pull:hover .time-pull__gem { transform: scale(1.075); }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .time-ring { --pin-x: 81%; --pin-y: clamp(71px, 11.6dvh, 133px); }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .time-ring { --pin-x: 57%; }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .time-ring { --pin-x: 53.8%; --pin-y: 60px; --pin-size: 47px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .time-pull__gem, .time-pull__light { transition: none; }
+}

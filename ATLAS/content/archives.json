@@ -1,0 +1,1394 @@
+{
+  "sections": [
+    {
+      "key": "profile",
+      "name": {
+        "zh": "个人总览",
+        "en": "Profile"
+      }
+    },
+    {
+      "key": "knowledge",
+      "name": {
+        "zh": "知识库",
+        "en": "Knowledge"
+      }
+    },
+    {
+      "key": "research",
+      "name": {
+        "zh": "研究中心",
+        "en": "Research"
+      }
+    },
+    {
+      "key": "observatory",
+      "name": {
+        "zh": "观测中心",
+        "en": "Observatory"
+      }
+    },
+    {
+      "key": "chronicle",
+      "name": {
+        "zh": "时间档案",
+        "en": "Chronicle"
+      }
+    }
+  ],
+  "records": [
+    {
+      "id": "AT-001",
+      "section": "profile",
+      "title": {
+        "zh": "个人综合档案",
+        "en": "Personal Dossier"
+      },
+      "abstract": {
+        "zh": "████ · ████ · ████",
+        "en": "████ · ████ · ████"
+      },
+      "findings": {
+        "zh": [
+          "姓名：████。",
+          "教育背景：████。"
+        ],
+        "en": [
+          "Name: ████.",
+          "Education: ████."
+        ]
+      },
+      "kind": "document",
+      "slug": "dossier",
+      "publication": "published"
+    },
+    {
+      "id": "AT-005",
+      "section": "knowledge",
+      "title": {
+        "zh": "数学",
+        "en": "Mathematics"
+      },
+      "abstract": {
+        "zh": "从垂足到拟合直线，追问最近的点在哪里。",
+        "en": "A question about the nearest point leads from Euclidean geometry to fitting data."
+      },
+      "findings": {
+        "zh": [
+          "线性代数用内积描述垂直，几何用垂足找出最短距离。"
+        ],
+        "en": [
+          "An inner product detects perpendicular directions. A perpendicular foot locates a shortest path."
+        ]
+      },
+      "kind": "collection",
+      "slug": "mathematics",
+      "relatedIds": [],
+      "publication": "demo",
+      "status": "demo",
+      "order": 0
+    },
+    {
+      "id": "AT-006",
+      "section": "knowledge",
+      "title": {
+        "zh": "计算机科学",
+        "en": "Computer Science"
+      },
+      "abstract": {
+        "zh": "一次读入一个数，或者一次排除半个区间。这里记录算法在每一步保留了什么。",
+        "en": "What survives a single step of an algorithm? Two small programs make their working memory visible."
+      },
+      "findings": {
+        "zh": [
+          "在纸上追踪一个很短的输入，记录每一步仍然成立的条件。"
+        ],
+        "en": [
+          "Trace each update on a short input and write down one fact that remains true."
+        ]
+      },
+      "kind": "collection",
+      "slug": "computer-science",
+      "relatedIds": [],
+      "publication": "demo",
+      "status": "demo",
+      "order": 1
+    },
+    {
+      "id": "AT-007",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "marginalia",
+      "noteId": "AT-007",
+      "publication": "demo",
+      "status": "demo",
+      "parentId": "AT-046",
+      "order": 0
+    },
+    {
+      "id": "AT-008",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "connections",
+      "noteId": "AT-008",
+      "publication": "demo",
+      "status": "demo",
+      "parentId": "AT-046",
+      "order": 1
+    },
+    {
+      "id": "AT-009",
+      "section": "research",
+      "title": {
+        "zh": "几何装置",
+        "en": "Geometry Study"
+      },
+      "abstract": {
+        "zh": "用简单的几何体研究切面、投影和遮挡。",
+        "en": "Study sections, projections and occlusion with simple solids."
+      },
+      "findings": {
+        "zh": [
+          "设想一个平面切过立方体。慢慢改变平面的角度，观察截面的边数如何变化。"
+        ],
+        "en": [
+          "Imagine a plane passing through a cube. Slowly change its angle and follow the number of edges in the section."
+        ]
+      },
+      "kind": "document",
+      "slug": "geometry-study"
+    },
+    {
+      "id": "AT-010",
+      "section": "research",
+      "title": {
+        "zh": "系统架构",
+        "en": "System Architecture"
+      },
+      "abstract": {
+        "zh": "一份档案如何从一行数据，变成可以抽取的物体？",
+        "en": "How does a data record become an object you can lift from a shelf?"
+      },
+      "findings": {
+        "zh": [
+          "编号把正文和物体连在一起。阵列可以移动，同一份内容也能从索引直接打开。"
+        ],
+        "en": [
+          "An identifier connects the text to its object. The array can move while the same record remains available through the index."
+        ]
+      },
+      "kind": "document",
+      "slug": "system-architecture"
+    },
+    {
+      "id": "AT-011",
+      "section": "research",
+      "title": {
+        "zh": "数据分析",
+        "en": "Data Analysis"
+      },
+      "abstract": {
+        "zh": "先学会描述一组数，再决定怎样解释它。",
+        "en": "Describe a set of numbers before trying to explain it."
+      },
+      "findings": {
+        "zh": [
+          "取 1、2、3、4、10 这五个数，比较均值和中位数。把 10 换成 100，再看哪一个发生了变化。"
+        ],
+        "en": [
+          "Compare the mean and median of 1, 2, 3, 4 and 10. Replace 10 with 100 and see which statistic moves."
+        ]
+      },
+      "kind": "document",
+      "slug": "data-analysis"
+    },
+    {
+      "id": "AT-012",
+      "section": "research",
+      "title": {
+        "zh": "实验手记",
+        "en": "Lab Notebook"
+      },
+      "abstract": {
+        "zh": "记录一次改变，以及它留下的可观察差异。",
+        "en": "Record a single change and the difference you can observe."
+      },
+      "findings": {
+        "zh": [
+          "选择两个机位，看同一件物体。记下哪些接缝消失了，哪些边缘重新分开。"
+        ],
+        "en": [
+          "Look at one object from two viewpoints. Note which seams disappear and which edges separate."
+        ]
+      },
+      "kind": "document",
+      "slug": "lab-notebook"
+    },
+    {
+      "id": "AT-013",
+      "section": "observatory",
+      "title": {
+        "zh": "技术观测",
+        "en": "Technology"
+      },
+      "abstract": {
+        "zh": "观察工具怎样改变一个具体动作。",
+        "en": "Look at how a tool changes a particular action."
+      },
+      "findings": {
+        "zh": [
+          "用滚轮和方向键各翻一次档案，比较两种输入的步长和停止方式。"
+        ],
+        "en": [
+          "Browse the archive once with the wheel and once with the arrow keys. Compare how far each input travels and how it stops."
+        ]
+      },
+      "kind": "document",
+      "slug": "technology"
+    },
+    {
+      "id": "AT-014",
+      "section": "observatory",
+      "title": {
+        "zh": "经济观测",
+        "en": "Economy"
+      },
+      "abstract": {
+        "zh": "用一个小问题读一组经济现象。",
+        "en": "Read an economic pattern through a small, well-defined question."
+      },
+      "findings": {
+        "zh": [
+          "比较两个价格前，先记下它们的时间、单位和所指的商品。"
+        ],
+        "en": [
+          "Before comparing two prices, record their dates, units and exactly what each one buys."
+        ]
+      },
+      "kind": "document",
+      "slug": "economy"
+    },
+    {
+      "id": "AT-015",
+      "section": "observatory",
+      "title": {
+        "zh": "社会观察",
+        "en": "Society"
+      },
+      "abstract": {
+        "zh": "留意一个日常空间里，人们如何使用同一件事物。",
+        "en": "Watch how people share an object in an everyday space."
+      },
+      "findings": {
+        "zh": [
+          "观察一张公共长椅。区分看得见的行为和自己对行为原因的推测。"
+        ],
+        "en": [
+          "Observe a public bench. Record what you can see separately from your guesses about why it happens."
+        ]
+      },
+      "kind": "document",
+      "slug": "society"
+    },
+    {
+      "id": "AT-016",
+      "section": "observatory",
+      "title": {
+        "zh": "开放问题",
+        "en": "Open Questions"
+      },
+      "abstract": {
+        "zh": "有些问题适合先存档，等下一条线索出现。",
+        "en": "Some questions are worth keeping until another clue arrives."
+      },
+      "findings": {
+        "zh": [
+          "写下一件目前无法解释的事，再写下什么样的观察可能改变你的看法。"
+        ],
+        "en": [
+          "Describe something you cannot explain yet. Add an observation that might change your view."
+        ]
+      },
+      "kind": "document",
+      "slug": "open-questions"
+    },
+    {
+      "id": "AT-017",
+      "section": "chronicle",
+      "title": {
+        "zh": "时间索引",
+        "en": "Timeline"
+      },
+      "abstract": {
+        "zh": "把离散的片段放回它们发生的顺序里。",
+        "en": "Put separate fragments back into the order in which they happened."
+      },
+      "findings": {
+        "zh": [
+          "展开一段时间时，可以先标记起点和终点，再填入中间的一次转折。"
+        ],
+        "en": [
+          "Mark the beginning and the end of a period, then place a turning point between them."
+        ]
+      },
+      "kind": "document",
+      "slug": "timeline"
+    },
+    {
+      "id": "AT-018",
+      "section": "chronicle",
+      "title": {
+        "zh": "阶段记录",
+        "en": "Milestones"
+      },
+      "abstract": {
+        "zh": "把一次阶段变化记在发生的地方。",
+        "en": "Mark the point where one stage gives way to another."
+      },
+      "findings": {
+        "zh": [
+          "用一对具体的动作写出前后变化，例如从单独阅读一条笔记，到能沿索引找到它。"
+        ],
+        "en": [
+          "Describe the change with two concrete actions, such as reading an isolated note and finding it again through an index."
+        ]
+      },
+      "kind": "document",
+      "slug": "milestones"
+    },
+    {
+      "id": "AT-019",
+      "section": "chronicle",
+      "title": {
+        "zh": "研究日志",
+        "en": "Journal"
+      },
+      "abstract": {
+        "zh": "留住推理还在进行时的样子。",
+        "en": "Keep a record of reasoning while it is still taking shape."
+      },
+      "findings": {
+        "zh": [
+          "记下今天尝试的方法、遇到的阻碍，以及下次打开笔记时要做的第一件事。"
+        ],
+        "en": [
+          "Note a method, a difficulty and the first thing to try when you open the page again."
+        ]
+      },
+      "kind": "document",
+      "slug": "journal"
+    },
+    {
+      "id": "AT-020",
+      "section": "chronicle",
+      "title": {
+        "zh": "历史快照",
+        "en": "Snapshots"
+      },
+      "abstract": {
+        "zh": "在某个时刻停下，保存当时的构图和选择。",
+        "en": "Pause at a particular moment and keep its composition and choices."
+      },
+      "findings": {
+        "zh": [
+          "若要比较两个版本，固定视角与光照，把两张图放在一起观察。"
+        ],
+        "en": [
+          "To compare two versions, hold the viewpoint and lighting steady and look at the two images side by side."
+        ]
+      },
+      "kind": "document",
+      "slug": "snapshots"
+    },
+    {
+      "id": "AT-021",
+      "section": "knowledge",
+      "parentId": "AT-005",
+      "slug": "linear-algebra",
+      "kind": "collection",
+      "title": {
+        "zh": "线性代数",
+        "en": "Linear Algebra"
+      },
+      "abstract": {
+        "zh": "把直角写成一个等式，再用它解释拟合的误差。",
+        "en": "Start with a right angle and follow its algebra into the residual of a fit."
+      },
+      "findings": {
+        "zh": [
+          "先看两个方向的内积，再看一列数据的残差。"
+        ],
+        "en": [
+          "First test two directions for orthogonality, then apply the same test to a residual."
+        ]
+      },
+      "relatedIds": [
+        "AT-022"
+      ],
+      "publication": "demo",
+      "status": "demo",
+      "order": 1
+    },
+    {
+      "id": "AT-022",
+      "section": "knowledge",
+      "parentId": "AT-005",
+      "slug": "geometry",
+      "kind": "collection",
+      "title": {
+        "zh": "几何",
+        "en": "Geometry"
+      },
+      "abstract": {
+        "zh": "在方格纸上，从一条斜线读出位置和距离。",
+        "en": "A diagonal on squared paper is enough to study position and distance."
+      },
+      "findings": {
+        "zh": [
+          "将纸沿直线对折，折痕上的点到一对镜像点等距。"
+        ],
+        "en": [
+          "Fold the sheet along the line. Every point on the crease is equidistant from a point and its reflection."
+        ]
+      },
+      "relatedIds": [
+        "AT-021",
+        "AT-009"
+      ],
+      "publication": "demo",
+      "status": "demo",
+      "order": 3
+    },
+    {
+      "id": "AT-023",
+      "section": "knowledge",
+      "parentId": "AT-029",
+      "slug": "orthogonality",
+      "kind": "document",
+      "noteId": "AT-023",
+      "publication": "demo",
+      "status": "demo",
+      "order": 2
+    },
+    {
+      "id": "AT-024",
+      "section": "knowledge",
+      "parentId": "AT-029",
+      "slug": "least-squares",
+      "kind": "document",
+      "noteId": "AT-024",
+      "publication": "demo",
+      "status": "demo",
+      "order": 4
+    },
+    {
+      "id": "AT-025",
+      "section": "knowledge",
+      "parentId": "AT-029",
+      "slug": "orthogonal-projection",
+      "kind": "document",
+      "noteId": "AT-025",
+      "publication": "demo",
+      "status": "demo",
+      "order": 3
+    },
+    {
+      "id": "AT-026",
+      "section": "knowledge",
+      "parentId": "AT-006",
+      "slug": "algorithms",
+      "kind": "collection",
+      "title": {
+        "zh": "算法",
+        "en": "Algorithms"
+      },
+      "abstract": {
+        "zh": "用均值更新和有序查找，观察两种截然不同的循环。",
+        "en": "Two short loops show how a running summary and a shrinking search interval work."
+      },
+      "findings": {
+        "zh": [
+          "写出初始状态，逐步更新，再检查循环结束时得到什么。"
+        ],
+        "en": [
+          "Write down the initial state, trace the updates and inspect the state at termination."
+        ]
+      },
+      "relatedIds": [
+        "AT-021"
+      ],
+      "publication": "demo",
+      "status": "demo",
+      "order": 0
+    },
+    {
+      "id": "AT-027",
+      "section": "knowledge",
+      "parentId": "AT-026",
+      "slug": "running-mean",
+      "kind": "document",
+      "noteId": "AT-027",
+      "publication": "demo",
+      "status": "demo",
+      "order": 0
+    },
+    {
+      "id": "AT-028",
+      "section": "knowledge",
+      "parentId": "AT-026",
+      "slug": "binary-search",
+      "kind": "document",
+      "noteId": "AT-028",
+      "publication": "demo",
+      "status": "demo",
+      "order": 1
+    },
+    {
+      "id": "AT-029",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "orthogonality-projection",
+      "title": {
+        "zh": "正交性与投影",
+        "en": "Orthogonality & Projection"
+      },
+      "abstract": {
+        "zh": "从内积判断方向关系，再以投影理解最佳逼近。此处收录四份演示笔记与原有正交示例。",
+        "en": "Use inner products to compare directions and projections to explain best approximation. Five demonstration notes share this index."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "parentId": "AT-021",
+      "order": 2
+    },
+    {
+      "id": "AT-030",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "inner-products",
+      "parentId": "AT-029",
+      "noteId": "AT-030",
+      "publication": "demo",
+      "status": "demo",
+      "order": 0
+    },
+    {
+      "id": "AT-031",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "orthogonal-sets",
+      "parentId": "AT-029",
+      "noteId": "AT-031",
+      "publication": "demo",
+      "status": "demo",
+      "order": 1
+    },
+    {
+      "id": "AT-032",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "mathematical-analysis",
+      "title": {
+        "zh": "数学分析",
+        "en": "Mathematical Analysis"
+      },
+      "abstract": {
+        "zh": "演示目录。正文尚未录入，可从路径返回其他板块。",
+        "en": "This demonstration collection has no notes yet. Use the path to return to another section."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-005",
+      "order": 0
+    },
+    {
+      "id": "AT-033",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "optimization",
+      "title": {
+        "zh": "优化",
+        "en": "Optimization"
+      },
+      "abstract": {
+        "zh": "演示目录。正文尚未录入，可从路径返回其他板块。",
+        "en": "This demonstration collection has no notes yet. Use the path to return to another section."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-005",
+      "order": 2
+    },
+    {
+      "id": "AT-034",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "vector-spaces",
+      "title": {
+        "zh": "向量空间",
+        "en": "Vector Spaces"
+      },
+      "abstract": {
+        "zh": "演示目录。正文尚未录入，可从路径返回其他板块。",
+        "en": "This demonstration collection has no notes yet. Use the path to return to another section."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-021",
+      "order": 0
+    },
+    {
+      "id": "AT-035",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "eigenvalues",
+      "title": {
+        "zh": "特征值",
+        "en": "Eigenvalues"
+      },
+      "abstract": {
+        "zh": "演示目录。正文尚未录入，可从路径返回其他板块。",
+        "en": "This demonstration collection has no notes yet. Use the path to return to another section."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-021",
+      "order": 1
+    },
+    {
+      "id": "AT-036",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "probability-statistics",
+      "title": {
+        "zh": "概率与统计",
+        "en": "Probability & Statistics"
+      },
+      "abstract": {
+        "zh": "演示档案：回归方法引用数学中的同一份最小二乘笔记，其余内容待录入。",
+        "en": "A demonstration archive: regression methods reference the same least-squares note as Mathematics. Further content is not yet entered."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "order": 2
+    },
+    {
+      "id": "AT-037",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "regression",
+      "title": {
+        "zh": "回归方法",
+        "en": "Regression Methods"
+      },
+      "abstract": {
+        "zh": "演示索引：沿概念、方法与例题逐层展开。",
+        "en": "A demonstration index of concepts, methods and worked examples."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "parentId": "AT-036",
+      "order": 0
+    },
+    {
+      "id": "AT-038",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "orthogonal-projection",
+      "parentId": "AT-022",
+      "noteId": "AT-025",
+      "publication": "demo",
+      "status": "demo",
+      "order": 0
+    },
+    {
+      "id": "AT-039",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "least-squares",
+      "parentId": "AT-037",
+      "noteId": "AT-024",
+      "publication": "demo",
+      "status": "demo",
+      "order": 0
+    },
+    {
+      "id": "AT-040",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "economics",
+      "title": {
+        "zh": "经济学",
+        "en": "Economics"
+      },
+      "abstract": {
+        "zh": "微观经济学、宏观经济学和计量经济学目录，正文尚未录入。",
+        "en": "Topic folders for microeconomics, macroeconomics and econometrics. No notes have been added yet."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "order": 3
+    },
+    {
+      "id": "AT-041",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "finance",
+      "title": {
+        "zh": "金融学",
+        "en": "Finance"
+      },
+      "abstract": {
+        "zh": "公司金融与投资学目录，正文尚未录入。",
+        "en": "Topic folders for corporate finance and investments. No notes have been added yet."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "order": 4
+    },
+    {
+      "id": "AT-042",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "quantitative-finance",
+      "title": {
+        "zh": "量化金融",
+        "en": "Quantitative Finance"
+      },
+      "abstract": {
+        "zh": "演示档案：回归工具引用共同数学方法。尚未录入真实策略、回测或收益结果。",
+        "en": "A demonstration archive referencing shared regression methods. No actual strategies, backtests or return claims are included."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "order": 5
+    },
+    {
+      "id": "AT-043",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "regression-tools",
+      "title": {
+        "zh": "回归工具",
+        "en": "Regression Tools"
+      },
+      "abstract": {
+        "zh": "演示索引：沿概念、方法与例题逐层展开。",
+        "en": "A demonstration index of concepts, methods and worked examples."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "parentId": "AT-042",
+      "order": 0
+    },
+    {
+      "id": "AT-044",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "least-squares",
+      "parentId": "AT-043",
+      "noteId": "AT-024",
+      "publication": "demo",
+      "status": "demo",
+      "order": 0
+    },
+    {
+      "id": "AT-045",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "sociology",
+      "title": {
+        "zh": "社会学",
+        "en": "Sociology"
+      },
+      "abstract": {
+        "zh": "演示档案：收录已有的页边笔记和概念关联方法，供后续研究材料使用。",
+        "en": "A demonstration archive containing the existing marginalia and conceptual-connection notes for future research material."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "order": 6
+    },
+    {
+      "id": "AT-046",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "research-methods",
+      "title": {
+        "zh": "阅读与研究方法",
+        "en": "Reading & Research Methods"
+      },
+      "abstract": {
+        "zh": "演示索引：沿概念、方法与例题逐层展开。",
+        "en": "A demonstration index of concepts, methods and worked examples."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "parentId": "AT-045",
+      "order": 0
+    },
+    {
+      "id": "AT-047",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "linear-algebra-demo",
+      "title": {
+        "zh": "线性代数 · 演示课程",
+        "en": "Linear Algebra · Demo Course"
+      },
+      "abstract": {
+        "zh": "按教学顺序重访同一批笔记。课程只维护编排，不复制正文，也不记录未经提供的学习进度。",
+        "en": "Revisit the same notes in teaching order. The course stores its sequence, not duplicate text or unprovided study progress."
+      },
+      "findings": {
+        "zh": [
+          "目录中的样例用于展示浏览方式，不代表个人学习经历或成果。"
+        ],
+        "en": [
+          "Examples demonstrate navigation and do not claim personal study or research accomplishments."
+        ]
+      },
+      "publication": "demo",
+      "status": "demo",
+      "order": 7
+    },
+    {
+      "id": "AT-048",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "inner-products",
+      "parentId": "AT-047",
+      "noteId": "AT-030",
+      "publication": "demo",
+      "status": "demo",
+      "contextLabel": {
+        "zh": "第 1 讲 · 内积",
+        "en": "Lesson 1 · Inner Products"
+      },
+      "order": 0
+    },
+    {
+      "id": "AT-049",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "orthogonal-sets",
+      "parentId": "AT-047",
+      "noteId": "AT-031",
+      "publication": "demo",
+      "status": "demo",
+      "contextLabel": {
+        "zh": "第 2 讲 · 正交集",
+        "en": "Lesson 2 · Orthogonal Sets"
+      },
+      "order": 1
+    },
+    {
+      "id": "AT-050",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "orthogonal-projection",
+      "parentId": "AT-047",
+      "noteId": "AT-025",
+      "publication": "demo",
+      "status": "demo",
+      "contextLabel": {
+        "zh": "第 3 讲 · 正交投影",
+        "en": "Lesson 3 · Orthogonal Projection"
+      },
+      "order": 2
+    },
+    {
+      "id": "AT-051",
+      "section": "knowledge",
+      "kind": "document",
+      "slug": "least-squares",
+      "parentId": "AT-047",
+      "noteId": "AT-024",
+      "publication": "demo",
+      "status": "demo",
+      "contextLabel": {
+        "zh": "第 4 讲 · 最小二乘",
+        "en": "Lesson 4 · Least Squares"
+      },
+      "order": 3
+    },
+    {
+      "id": "AT-052",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "higher-algebra",
+      "title": {
+        "zh": "高等代数",
+        "en": "Higher Algebra"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-005",
+      "order": 4
+    },
+    {
+      "id": "AT-053",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "probability-theory",
+      "title": {
+        "zh": "概率论",
+        "en": "Probability Theory"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-005",
+      "order": 5
+    },
+    {
+      "id": "AT-054",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "mathematical-statistics",
+      "title": {
+        "zh": "数理统计",
+        "en": "Mathematical Statistics"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-005",
+      "order": 6
+    },
+    {
+      "id": "AT-055",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "complex-analysis",
+      "title": {
+        "zh": "复变函数",
+        "en": "Complex Analysis"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-005",
+      "order": 7
+    },
+    {
+      "id": "AT-056",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "microeconomics",
+      "title": {
+        "zh": "微观经济学",
+        "en": "Microeconomics"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-040",
+      "order": 0
+    },
+    {
+      "id": "AT-057",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "macroeconomics",
+      "title": {
+        "zh": "宏观经济学",
+        "en": "Macroeconomics"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-040",
+      "order": 1
+    },
+    {
+      "id": "AT-058",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "corporate-finance",
+      "title": {
+        "zh": "公司金融",
+        "en": "Corporate Finance"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-041",
+      "order": 0
+    },
+    {
+      "id": "AT-059",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "investments",
+      "title": {
+        "zh": "投资学",
+        "en": "Investments"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-041",
+      "order": 1
+    },
+    {
+      "id": "AT-060",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "econometrics",
+      "title": {
+        "zh": "计量经济学",
+        "en": "Econometrics"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-040",
+      "order": 2
+    },
+    {
+      "id": "AT-061",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "statistical-inference",
+      "title": {
+        "zh": "统计推断",
+        "en": "Statistical Inference"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-036",
+      "order": 1
+    },
+    {
+      "id": "AT-062",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "stochastic-processes",
+      "title": {
+        "zh": "随机过程",
+        "en": "Stochastic Processes"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-036",
+      "order": 2
+    },
+    {
+      "id": "AT-063",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "time-series",
+      "title": {
+        "zh": "时间序列分析",
+        "en": "Time-Series Analysis"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-042",
+      "order": 1
+    },
+    {
+      "id": "AT-064",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "portfolio-construction",
+      "title": {
+        "zh": "投资组合构建",
+        "en": "Portfolio Construction"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-042",
+      "order": 2
+    },
+    {
+      "id": "AT-065",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "social-theory",
+      "title": {
+        "zh": "社会理论",
+        "en": "Social Theory"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-045",
+      "order": 1
+    },
+    {
+      "id": "AT-066",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "social-stratification",
+      "title": {
+        "zh": "社会分层",
+        "en": "Social Stratification"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-045",
+      "order": 2
+    },
+    {
+      "id": "AT-067",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "data-structures",
+      "title": {
+        "zh": "数据结构",
+        "en": "Data Structures"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-006",
+      "order": 1
+    },
+    {
+      "id": "AT-068",
+      "section": "knowledge",
+      "kind": "collection",
+      "slug": "computer-systems",
+      "title": {
+        "zh": "计算机系统",
+        "en": "Computer Systems"
+      },
+      "abstract": {
+        "zh": "正文尚未录入。",
+        "en": "No notes have been added yet."
+      },
+      "findings": {
+        "zh": [],
+        "en": []
+      },
+      "publication": "demo",
+      "status": "empty",
+      "parentId": "AT-006",
+      "order": 2
+    }
+  ]
+}

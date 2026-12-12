@@ -1,0 +1,7 @@
+You · Knowledge
+AT-021  Linear Algebra
+
+Start with a right angle and follow its algebra into the residual of a fit.
+
+Notes
+First test two directions for orthogonality, then apply the same test to a residual.

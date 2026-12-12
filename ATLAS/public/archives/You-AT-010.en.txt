@@ -1,0 +1,7 @@
+You · Research
+AT-010  System Architecture
+
+How does a data record become an object you can lift from a shelf?
+
+Notes
+An identifier connects the text to its object. The array can move while the same record remains available through the index.

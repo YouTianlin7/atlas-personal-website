@@ -1,0 +1,82 @@
+/* Engraved paper lines become the foreground spines of the live archive. */
+#stage .you-intro {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: 19;
+  overflow: hidden;
+  pointer-events: none;
+  color: #242621;
+  background: transparent;
+  opacity: var(--you-paper, 1);
+}
+#stage:not([data-mode="boot"]) .you-intro { display: none; }
+#stage[data-mode="boot"] :is(.brand, .hall-label, .archive-ui, .system-nav, .system-footer) {
+  opacity: var(--you-hud, 0);
+  transition: none;
+}
+#stage[data-mode="boot"] :is(.archive-counter, .archive-navigation) { opacity: 1; }
+#stage[data-mode="boot"] :is(.three-scene, .scene-atmosphere) { opacity: 1; transition: none; }
+#stage[data-mode="boot"] .scene-atmosphere { opacity: var(--you-atmosphere, 0); }
+#stage[data-mode="boot"] .three-scene { pointer-events: none; }
+#stage[data-mode="boot"] .read-file { opacity: 1; transform: none; }
+#viewport > .loading { background: var(--opening-stock, #eae7df); transition: none; }
+#viewport > .loading:not([data-entry]) > :is(.loading-mark, span, i) { visibility: hidden; }
+.intro-stock {
+  position: absolute;
+  inset: 0;
+  background: var(--opening-stock, #eae7df);
+  mask-image: linear-gradient(to bottom, #000 calc(var(--you-curtain, 111%) - 10%), transparent calc(var(--you-curtain, 111%) + 6%));
+}
+[data-dark-surface="true"] #stage .you-intro { color: #e3dfd2; }
+[data-dark-surface="true"] .intro-engraving { --trace-ink: #b1b2a7; --trace-brass: #b59770; --trace-solid: #e3dfd2; }
+.you-intro .intro-plate { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.intro-engraving { --trace-ink: #585950; --trace-brass: #9c8058; --trace-solid: #242621; opacity: 1; }
+.intro-depth-far { stop-opacity: calc(1 - var(--you-depth, 0)); }
+.intro-depth-mid { stop-opacity: calc(1 - var(--you-depth, 0) * .75); }
+.intro-filament {
+  fill: none;
+  stroke: color-mix(in srgb, var(--trace-ink), var(--trace-solid) var(--you-merge, 0%));
+  stroke-width: var(--you-stroke, .82);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 1;
+}
+.intro-filament:nth-child(4n + 1) { stroke-width: var(--you-stroke-strong, 1.1); }
+.intro-filament.filament-brass { stroke: color-mix(in srgb, var(--trace-brass), var(--trace-solid) var(--you-merge, 0%)); }
+.intro-title {
+  position: absolute;
+  top: 50%;
+  left: var(--you-title-x, 58%);
+  transform: translate(-50%, -50%);
+  opacity: calc(1 - var(--you-title-exit, 0));
+  font: italic 400 var(--you-title-size, 180px)/1.2 Baskerville, "Times New Roman", serif;
+  letter-spacing: -.075em;
+  white-space: nowrap;
+}
+.intro-word { display: flex; padding: 0 .11em; overflow: hidden; }
+.intro-word span { display: inline-block; transform: translateY(calc(115% * (1 - var(--letter, 0)))) rotate(calc(-7deg * (1 - var(--letter, 0)))); transform-origin: 50% 100%; opacity: var(--letter, 0); }
+.intro-word span:nth-child(1) { --letter: var(--you-letter-0, 0); }
+.intro-word span:nth-child(2) { --letter: var(--you-letter-1, 0); }
+.intro-word span:nth-child(3) { --letter: var(--you-letter-2, 0); }
+.intro-baseline {
+  position: absolute;
+  left: .13em;
+  right: .04em;
+  bottom: .03em;
+  height: 1px;
+  background: #9c8058;
+  transform: scaleX(var(--you-rule, 0));
+  transform-origin: left center;
+  opacity: calc(.5 * var(--you-rule, 0));
+}
+#stage .brand .brand-lockup h1 {
+  font-family: Baskerville, "Times New Roman", serif;
+  font-weight: 400;
+  font-style: italic;
+  line-height: .96;
+  letter-spacing: -.065em;
+}
+.loading .loading-mark svg { width: 64px; }
+#stage[data-text-only="true"] :is(.scene-atmosphere, .object-caption) { display: none; }
