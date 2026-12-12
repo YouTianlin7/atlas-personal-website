@@ -820,9 +820,6 @@ function setMode(next: Mode, immediate = false, origin?: ArchiveUnfoldOrigin) {
   }
   $("#detail-ui").inert = next !== "detail" || Boolean(modal) || Boolean(passage);
   scene?.setMode(next === "boot" || unfold ? "archive" : next);
-  if (next === "archive") {
-    try { localStorage.setItem("you-opening-v1-seen", "1"); } catch {}
-  }
   if (next !== "boot") {
     scene?.setOpeningFlight();
     $("#viewport").style.setProperty("--you-paper", "0");
@@ -2851,7 +2848,7 @@ function completeStartup(silent: boolean) {
   setMode("boot");
   if (
     frozenTime === null && ((!scene && !shortcutReplay) || initialFolder || initialDossier || params.has("scene") || initialRoute.selectedFile ||
-      !motionActive("boot") || (!shortcutReplay && params.get("intro") !== "1" && readLocal<number>("you-opening-v1-seen", 0) === 1))
+      !motionActive("boot"))
   )
     setMode("archive");
   if (mode === "archive" && (records[selected].sectionKey === "knowledge" || records[selected].sectionKey === "observatory"))
